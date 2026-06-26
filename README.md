@@ -1,10 +1,10 @@
 # eComm Hub — Lobby de Herramientas
 
-Página de acceso centralizado a todas las herramientas internas del equipo de Productos Web eCommerce.
+Todas las páginas internas del área de eCommerce en un solo lugar, para no tener links dispersos.
 
 ## Qué es
 
-Landing page estática que agrupa y enlaza los 7 proyectos del ecosistema bajo `antonioluquin-ecomm`. Un solo punto de entrada para el equipo.
+Hub estático que reúne todas las páginas y herramientas internas del área de eCommerce. Reemplaza la necesidad de tener links sueltos guardados en chats, mails o documentos.
 
 ## Stack
 

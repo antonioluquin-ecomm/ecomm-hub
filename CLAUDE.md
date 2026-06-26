@@ -6,9 +6,9 @@ Este archivo contiene solo lo específico de este proyecto.
 
 ## Qué es
 
-Página de acceso centralizado (lobby) a todas las herramientas internas del
-equipo de Productos Web eCommerce. Un solo `index.html` autocontenido sin
-backend, sin build step y sin dependencias externas.
+Hub estático que reúne todas las páginas internas del área de eCommerce en un
+solo lugar, para que no estén dispersas. Un solo `index.html` autocontenido
+sin backend, sin build step y sin dependencias externas.
 
 ## Stack y arquitectura
 

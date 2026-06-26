@@ -4,8 +4,8 @@
 
 ## 1. Propósito
 
-Lobby estático que centraliza el acceso a las 7 herramientas del ecosistema
-de Productos Web. No tiene lógica de negocio — solo links, estilos y toggle de tema.
+Hub estático que reúne todas las páginas internas del área de eCommerce en un
+solo lugar para que no estén dispersas. No tiene lógica de negocio — solo links, estilos y toggle de tema.
 
 ## 2. Stack
 
