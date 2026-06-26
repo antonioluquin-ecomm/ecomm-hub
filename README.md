@@ -1,4 +1,4 @@
-# eComm Hub — Lobby de Herramientas
+# eCommerce Hub
 
 Todas las páginas internas del área de eCommerce en un solo lugar, para no tener links dispersos.
 
