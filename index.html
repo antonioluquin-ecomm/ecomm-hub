@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos Web — Hub</title>
+  <link rel="icon" href="data:,">
+  <script>(function(){var t=localStorage.getItem('hub_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+  <style>
+    /* === TOKENS === */
+    :root {
+      --bg: #f0f2f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #1a3f6b;
+      --primary-hover: #14325a;
+      --primary-soft: #e8f0fb;
+      --primary-mid: #bfd4f5;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+      --shadow: 0 4px 16px rgba(17,24,39,.08), 0 1px 4px rgba(17,24,39,.04);
+      --font: 'DM Sans', system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --card: #161b22;
+      --text: #e6edf3;
+      --muted: #848d97;
+      --line: #30363d;
+      --primary: #58a6ff;
+      --primary-hover: #79b8ff;
+      --primary-soft: rgba(88,166,255,.12);
+      --primary-mid: rgba(88,166,255,.30);
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background .2s, color .2s;
+    }
+
+    /* === TOPBAR === */
+    .topbar {
+      background: linear-gradient(135deg, #0e2d4f 0%, #1a3f6b 55%, #1e4d82 100%);
+      color: #fff;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -.5px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+    .theme-btn {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.85);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { background: rgba(255,255,255,.22); }
+
+    /* === MAIN === */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      flex: 1;
+    }
+
+    /* === HERO === */
+    .hero { margin-bottom: 36px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* === GRID === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    /* === CARD === */
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--line);
+      transition: box-shadow .15s, transform .15s, border-color .15s;
+    }
+    .card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+      border-color: var(--primary-mid);
+    }
+    .card:focus-visible {
+      outline: 2px solid var(--primary-mid);
+      outline-offset: 2px;
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: -.5px;
+    }
+    [data-theme="dark"] .card-icon {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-body h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+      letter-spacing: -.01em;
+    }
+    .card-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .card-arrow {
+      color: var(--muted);
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: color .15s, transform .15s;
+    }
+    .card:hover .card-arrow {
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      .topbar { padding: 0 16px; }
+      .container { padding: 32px 16px 48px; }
+      .hero h1 { font-size: 22px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon" aria-hidden="true">PW</div>
+      <div>
+        <div class="brand-name">Productos Web</div>
+        <div class="brand-sub">eCommerce Ops</div>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar a modo oscuro" title="Cambiar tema"></button>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="eyebrow">antonioluquin-ecomm</p>
+      <h1>Hub de Herramientas</h1>
+      <p>Acceso centralizado a todas las herramientas del equipo de eCommerce.</p>
+    </section>
+
+    <section class="grid" aria-label="Proyectos del ecosistema">
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/vtex-control-center/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">VC</div>
+        <div class="card-body">
+          <h2>VTEX Control Center</h2>
+          <p>Gestión de catálogo, stock, OMS y categorías para tiendas VTEX.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/commerce-hub/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">CH</div>
+        <div class="card-body">
+          <h2>Commerce Hub</h2>
+          <p>Calendario comercial de campañas y eventos de eCommerce.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/project-control-center/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">PC</div>
+        <div class="card-body">
+          <h2>Project Control Center</h2>
+          <p>Sistema de seguimiento de proyectos e incidencias del equipo.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/marketplace-portal/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">MP</div>
+        <div class="card-body">
+          <h2>Marketplace Portal</h2>
+          <p>Hub central del Marketplace Sporting: sellers, tarifas y backlog.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/customer-service-control-center/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">CS</div>
+        <div class="card-body">
+          <h2>Customer Service CC</h2>
+          <p>Panel de auditoría y métricas del equipo de servicio al cliente.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/correos-transaccionales/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">CT</div>
+        <div class="card-body">
+          <h2>Correos Transaccionales</h2>
+          <p>Gestión y previsualización de plantillas de correos transaccionales.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="card" href="https://antonioluquin-ecomm.github.io/vtex-bookmarklets/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">BK</div>
+        <div class="card-body">
+          <h2>VTEX Bookmarklets</h2>
+          <p>Suite de herramientas de auditoría para ejecutar en el admin VTEX.</p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © Productos Web · antonioluquin-ecomm
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeBtn');
+    function getTheme() { return document.documentElement.getAttribute('data-theme'); }
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('hub_theme', t);
+      btn.textContent = t === 'dark' ? '☀' : '☾';
+      btn.setAttribute('aria-label', t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+    btn.addEventListener('click', () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+    applyTheme(getTheme());
+  </script>
+
+</body>
+</html>
