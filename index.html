@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eCommerce Hub</title>
-  <meta name="description" content="Todas las páginas internas del área de eCommerce en un solo lugar.">
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Hub interno del área de eCommerce: acceso centralizado y buscable a todas sus herramientas y paneles de gestión.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3f6b'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle' letter-spacing='-0.5'%3EEC%3C/text%3E%3C/svg%3E">
   <script>(function(){var t=localStorage.getItem('hub_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,25 @@
       flex-direction: column;
       line-height: 1.6;
       transition: background .2s, color .2s;
+    }
+
+    /* === SKIP LINK === */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 12px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+      transition: top .15s;
+    }
+    .skip-link:focus {
+      top: 12px;
     }
 
     /* === TOPBAR === */
@@ -136,6 +155,84 @@
       font-size: 15px;
       color: var(--muted);
     }
+    .hero-count {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* === CONTROLS (search + filter pills) === */
+    .controls {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-wrap {
+      position: relative;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px 11px 38px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pill:hover {
+      border-color: var(--primary-mid);
+      color: var(--text);
+    }
+    .pill:focus-visible {
+      outline: 2px solid var(--primary-mid);
+      outline-offset: 2px;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .pill[aria-pressed="true"] {
+      color: #0d1117;
+    }
+    .results-status {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     /* === GRID === */
     .grid {
@@ -143,6 +240,16 @@
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 14px;
     }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+      font-size: 14px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+    .empty-state.visible { display: block; }
 
     /* === CARD === */
     .card {
@@ -200,6 +307,18 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 5px;
+      padding: 2px 7px;
     }
     .card-arrow {
       color: var(--muted);
@@ -233,6 +352,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
   <header class="topbar">
     <div class="topbar-brand">
       <div class="brand-icon" aria-hidden="true">EC</div>
@@ -243,80 +364,114 @@
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar a modo oscuro" title="Cambiar tema"></button>
   </header>
 
-  <main class="container">
+  <main class="container" id="main">
 
     <section class="hero">
       <p class="eyebrow">antonioluquin-ecomm</p>
       <h1>Hub de Herramientas</h1>
-      <p>Todas las páginas internas del área de eCommerce en un solo lugar.</p>
+      <p><span class="hero-count" id="heroCount">8</span> herramientas del área de eCommerce en un solo lugar.</p>
     </section>
 
-    <section class="grid" aria-label="Páginas del área de eCommerce">
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" class="search-input" id="searchInput" placeholder="Buscar herramienta..." aria-label="Buscar herramienta">
+      </div>
+      <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="pill" data-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" class="pill" data-filter="vtex" aria-pressed="false">VTEX</button>
+        <button type="button" class="pill" data-filter="gestion" aria-pressed="false">Gestión</button>
+        <button type="button" class="pill" data-filter="operacion" aria-pressed="false">Operación</button>
+        <button type="button" class="pill" data-filter="diseno" aria-pressed="false">Diseño</button>
+      </div>
+      <p class="results-status" id="resultsStatus" aria-live="polite"></p>
+    </div>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/vtex-control-center/" target="_blank" rel="noopener">
+    <nav class="grid" id="grid" aria-label="Herramientas del área de eCommerce">
+
+      <a class="card" data-category="vtex" data-name="VTEX Control Center" data-desc="Gestión de catálogo, stock, OMS y categorías para tiendas VTEX." href="https://antonioluquin-ecomm.github.io/vtex-control-center/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">VC</div>
         <div class="card-body">
           <h2>VTEX Control Center</h2>
           <p>Gestión de catálogo, stock, OMS y categorías para tiendas VTEX.</p>
+          <span class="card-tag">VTEX</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/commerce-hub/" target="_blank" rel="noopener">
+      <a class="card" data-category="gestion" data-name="Commerce Hub" data-desc="Calendario comercial de campañas y eventos de eCommerce." href="https://antonioluquin-ecomm.github.io/commerce-hub/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">CH</div>
         <div class="card-body">
           <h2>Commerce Hub</h2>
           <p>Calendario comercial de campañas y eventos de eCommerce.</p>
+          <span class="card-tag">Gestión</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/project-control-center/" target="_blank" rel="noopener">
+      <a class="card" data-category="gestion" data-name="Project Control Center" data-desc="Sistema de seguimiento de proyectos e incidencias del equipo." href="https://antonioluquin-ecomm.github.io/project-control-center/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">PC</div>
         <div class="card-body">
           <h2>Project Control Center</h2>
           <p>Sistema de seguimiento de proyectos e incidencias del equipo.</p>
+          <span class="card-tag">Gestión</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/marketplace-portal/" target="_blank" rel="noopener">
+      <a class="card" data-category="vtex" data-name="Marketplace Portal" data-desc="Hub central del Marketplace Sporting: sellers, tarifas y backlog." href="https://antonioluquin-ecomm.github.io/marketplace-portal/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">MP</div>
         <div class="card-body">
           <h2>Marketplace Portal</h2>
           <p>Hub central del Marketplace Sporting: sellers, tarifas y backlog.</p>
+          <span class="card-tag">VTEX</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/customer-service-control-center/" target="_blank" rel="noopener">
+      <a class="card" data-category="operacion" data-name="Customer Service CC" data-desc="Panel de auditoría y métricas del equipo de servicio al cliente." href="https://antonioluquin-ecomm.github.io/customer-service-control-center/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">CS</div>
         <div class="card-body">
           <h2>Customer Service CC</h2>
           <p>Panel de auditoría y métricas del equipo de servicio al cliente.</p>
+          <span class="card-tag">Operación</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/correos-transaccionales/" target="_blank" rel="noopener">
+      <a class="card" data-category="operacion" data-name="Correos Transaccionales" data-desc="Gestión y previsualización de plantillas de correos transaccionales." href="https://antonioluquin-ecomm.github.io/correos-transaccionales/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">CT</div>
         <div class="card-body">
           <h2>Correos Transaccionales</h2>
           <p>Gestión y previsualización de plantillas de correos transaccionales.</p>
+          <span class="card-tag">Operación</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://antonioluquin-ecomm.github.io/vtex-bookmarklets/" target="_blank" rel="noopener">
+      <a class="card" data-category="vtex" data-name="VTEX Bookmarklets" data-desc="Suite de herramientas de auditoría para ejecutar en el admin VTEX." href="https://antonioluquin-ecomm.github.io/vtex-bookmarklets/" target="_blank" rel="noopener">
         <div class="card-icon" aria-hidden="true">BK</div>
         <div class="card-body">
           <h2>VTEX Bookmarklets</h2>
           <p>Suite de herramientas de auditoría para ejecutar en el admin VTEX.</p>
+          <span class="card-tag">VTEX</span>
         </div>
         <span class="card-arrow" aria-hidden="true">→</span>
       </a>
 
-    </section>
+      <a class="card" data-category="diseno" data-name="Design Hub" data-desc="Sistema de diseño y componentes UI del área." href="https://antonioluquin-ecomm.github.io/design-hub/" target="_blank" rel="noopener">
+        <div class="card-icon" aria-hidden="true">DH</div>
+        <div class="card-body">
+          <h2>Design Hub</h2>
+          <p>Sistema de diseño y componentes UI del área.</p>
+          <span class="card-tag">Diseño</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+    </nav>
+
+    <p class="empty-state" id="emptyState">Ninguna herramienta coincide con tu búsqueda.</p>
 
   </main>
 
@@ -335,6 +490,47 @@
     }
     btn.addEventListener('click', () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark'));
     applyTheme(getTheme());
+
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const searchInput = document.getElementById('searchInput');
+    const pills = Array.from(document.querySelectorAll('.pill'));
+    const emptyState = document.getElementById('emptyState');
+    const resultsStatus = document.getElementById('resultsStatus');
+    const heroCount = document.getElementById('heroCount');
+    heroCount.textContent = cards.length;
+
+    let activeFilter = 'all';
+
+    function normalize(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    function applyFilters() {
+      const query = normalize(searchInput.value.trim());
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const haystack = normalize(card.dataset.name + ' ' + card.dataset.desc);
+        const matchesQuery = query === '' || haystack.includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      emptyState.classList.toggle('visible', visible === 0);
+      resultsStatus.textContent = visible === cards.length
+        ? ''
+        : `${visible} de ${cards.length} herramientas`;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        pills.forEach(p => p.setAttribute('aria-pressed', String(p === pill)));
+        applyFilters();
+      });
+    });
   </script>
 
 </body>

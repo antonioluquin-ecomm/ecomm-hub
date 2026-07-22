@@ -1,5 +1,12 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-07-22
+
+- Agregada card "Design Hub" (https://antonioluquin-ecomm.github.io/design-hub/)
+- Rediseño: buscador en vivo + filtro por categoría (VTEX/Gestión/Operación/Diseño), favicon
+  real, skip-link y landmark `<nav>` para accesibilidad, contador dinámico de herramientas en
+  el hero, tag de categoría visible en cada card. Ningún nombre/URL/descripción de card cambió.
+
 ## [1.0.0] — 2026-06-26
 
 - Versión inicial: lobby con 7 tarjetas de proyectos, dark/light theme, layout responsive
