@@ -348,6 +348,41 @@
       .hero h1 { font-size: 22px; }
       .grid { grid-template-columns: 1fr; }
     }
+
+    /* === 2026 HUB REFRESH === */
+    :root { --primary-deep: #0e2d4f; --shadow-lg: 0 20px 50px rgba(17,24,39,.12); }
+    [data-theme="dark"] { --primary-deep: #0b2239; --shadow-lg: 0 20px 50px rgba(0,0,0,.28); }
+    body { background-image: radial-gradient(circle at 8% 12%, var(--primary-soft), transparent 28rem); }
+    .topbar { height: 68px; padding-inline: max(24px, calc((100vw - 1120px) / 2)); background: rgba(14,45,79,.96); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.1); box-shadow: 0 8px 30px rgba(7,24,42,.12); }
+    .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #173c65; }
+    .brand-name { font-size: 16px; }
+    .theme-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .container { width: 100%; max-width: 1120px; padding: 56px 24px 72px; }
+    .hero { position: relative; overflow: hidden; margin-bottom: 24px; padding: 36px 38px; color: #fff; background: linear-gradient(135deg, var(--primary-deep), #1a3f6b 62%, #245b91); border-radius: 20px; box-shadow: var(--shadow-lg); }
+    .hero::after { content: ""; position: absolute; width: 280px; height: 280px; right: -92px; top: -155px; border: 54px solid rgba(255,255,255,.07); border-radius: 50%; pointer-events: none; }
+    .hero .eyebrow { color: rgba(255,255,255,.65); }
+    .hero h1 { max-width: 680px; font-size: clamp(30px,4vw,42px); line-height: 1.12; letter-spacing: -.035em; color: #fff; margin-bottom: 12px; }
+    .hero p { max-width: 620px; font-size: 16px; color: rgba(255,255,255,.72); }
+    .hero-count { color: #fff; }
+    .controls { position: relative; z-index: 2; margin: -1px 18px 32px; padding: 16px; display: grid; grid-template-columns: minmax(260px,1fr) auto; align-items: center; gap: 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
+    .search-input { border-radius: 10px; padding: 12px 42px 12px 40px; }
+    .search-hint { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 2px 7px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; font-size: 11px; line-height: 1.5; pointer-events: none; }
+    .results-status { grid-column: 1 / -1; min-height: 18px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .section-heading h2 { font-size: 18px; line-height: 1.3; letter-spacing: -.02em; }
+    .section-heading p { font-size: 12.5px; color: var(--muted); }
+    .grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .card { position: relative; overflow: hidden; flex-direction: column; align-items: stretch; min-height: 214px; padding: 22px; transition-duration: .2s; }
+    .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+    .card:hover::before { transform: scaleX(1); }
+    .card-icon { width: 44px; height: 44px; border-radius: 12px; }
+    .card-body { display: flex; flex-direction: column; }
+    .card-body h2 { font-size: 16px; }
+    .card-body p { flex: 1; font-size: 13.5px; line-height: 1.5; margin-bottom: 14px; }
+    .card-arrow { position: absolute; top: 24px; right: 22px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .controls { grid-template-columns: 1fr; } .results-status { grid-column: 1; } }
+    @media (max-width: 600px) { .topbar { padding-inline: 16px; } .container { padding: 28px 16px 48px; } .hero { padding: 28px 24px; border-radius: var(--radius); } .hero h1 { font-size: 28px; } .hero p { font-size: 14px; } .controls { margin: 12px 0 28px; border-radius: var(--radius); } .pills { flex-wrap: nowrap; margin-inline: -16px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; } .pills::-webkit-scrollbar { display: none; } .pill { flex: 0 0 auto; min-height: 38px; } .grid { grid-template-columns: 1fr; } .card { min-height: 190px; } .section-heading { align-items: start; flex-direction: column; gap: 2px; } .search-hint { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
@@ -376,6 +411,7 @@
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input type="search" class="search-input" id="searchInput" placeholder="Buscar herramienta..." aria-label="Buscar herramienta">
+        <span class="search-hint" aria-hidden="true">/</span>
       </div>
       <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría">
         <button type="button" class="pill" data-filter="all" aria-pressed="true">Todas</button>
@@ -385,6 +421,11 @@
         <button type="button" class="pill" data-filter="diseno" aria-pressed="false">Diseño</button>
       </div>
       <p class="results-status" id="resultsStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="section-heading">
+      <h2>Explorar herramientas</h2>
+      <p>Seleccioná una tarjeta para abrirla en una pestaña nueva.</p>
     </div>
 
     <nav class="grid" id="grid" aria-label="Herramientas del área de eCommerce">
@@ -523,6 +564,11 @@
     }
 
     searchInput.addEventListener('input', applyFilters);
+    document.addEventListener('keydown', event => {
+      const isTyping = /input|textarea|select/i.test(document.activeElement.tagName);
+      if (event.key === '/' && !isTyping) { event.preventDefault(); searchInput.focus(); }
+      if (event.key === 'Escape' && document.activeElement === searchInput) { searchInput.value = ''; applyFilters(); searchInput.blur(); }
+    });
 
     pills.forEach(pill => {
       pill.addEventListener('click', () => {
