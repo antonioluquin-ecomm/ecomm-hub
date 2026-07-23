@@ -1,5 +1,10 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-07-23
+
+- Nuevo logo de marca (ícono de red/hub) en favicon y topbar, en línea con el resto de las
+  herramientas internas (Commerce Hub, Project Control Center).
+
 ## [Unreleased] — 2026-07-22
 
 - Agregada card "Design Hub" (https://antonioluquin-ecomm.github.io/design-hub/)
