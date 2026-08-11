@@ -6,6 +6,9 @@
   (público) a Netlify (repo privado + sitio público). Se actualizaron las 8 URLs de las
   cards al dominio `*-ecomm.netlify.app` correspondiente. Nombres, descripciones y
   categorías no cambiaron.
+- Renombrados en Netlify `vcc-ecomm` → `vtex-control-center-ecomm` y `pcc-ecomm` →
+  `project-control-center-ecomm`, para que el nombre del sitio coincida con el del repo
+  (los otros 6 ya seguían ese patrón). Cards actualizadas con las URLs nuevas.
 
 ## [Unreleased] — 2026-07-23
 
