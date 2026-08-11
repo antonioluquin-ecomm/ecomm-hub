@@ -2,6 +2,8 @@
 
 ## [Unreleased] — 2026-08-10
 
+- Agregada card "Ventas Personalizadas" (https://ventas-personalizadas-ecomm.netlify.app/), marcada
+  como en curso.
 - Migración de seguridad: los 8 repos linkeados desde este hub pasaron de GitHub Pages
   (público) a Netlify (repo privado + sitio público). Se actualizaron las 8 URLs de las
   cards al dominio `*-ecomm.netlify.app` correspondiente. Nombres, descripciones y
