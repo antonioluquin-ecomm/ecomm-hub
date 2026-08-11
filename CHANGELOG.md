@@ -1,5 +1,12 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-08-10
+
+- Migración de seguridad: los 8 repos linkeados desde este hub pasaron de GitHub Pages
+  (público) a Netlify (repo privado + sitio público). Se actualizaron las 8 URLs de las
+  cards al dominio `*-ecomm.netlify.app` correspondiente. Nombres, descripciones y
+  categorías no cambiaron.
+
 ## [Unreleased] — 2026-07-23
 
 - Nuevo logo de marca (ícono de red/hub) en favicon y topbar, en línea con el resto de las
