@@ -1,5 +1,10 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-08-18
+
+- Agregada card "Ecommerce Docs" (https://ecommerce-docs-ecomm.netlify.app/), nueva categoría
+  de filtro "Documentación".
+
 ## [Unreleased] — 2026-08-10
 
 - Agregada card "Ventas Personalizadas" (https://ventas-personalizadas-ecomm.netlify.app/), marcada
