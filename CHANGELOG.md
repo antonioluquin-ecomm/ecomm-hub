@@ -2,6 +2,7 @@
 
 ## [Unreleased] — 2026-08-24
 
+- Agregada card "Agentes eComm" (https://agentes-ecomm.netlify.app/), categoría "Gestión".
 - Agregada card "Catalogación de Productos" (https://catalogacion-productos-ecomm.netlify.app/), categoría "Gestión".
 
 ## [Unreleased] — 2026-08-18
