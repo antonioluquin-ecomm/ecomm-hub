@@ -1,5 +1,9 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-08-24
+
+- Agregada card "Catalogación de Productos" (https://catalogacion-productos-ecomm.netlify.app/), categoría "Gestión".
+
 ## [Unreleased] — 2026-08-18
 
 - Agregada card "Ecommerce Docs" (https://ecommerce-docs-ecomm.netlify.app/), nueva categoría
