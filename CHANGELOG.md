@@ -1,5 +1,9 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-10-19
+
+- Card "Catalogación de Productos" pasa a "Productos Web", con la URL nueva (https://productos-web-ecomm.netlify.app/). La URL vieja redirige a la nueva.
+
 ## [Unreleased] — 2026-08-24
 
 - Agregada card "Agentes eComm" (https://agentes-ecomm.netlify.app/), categoría "Gestión".
