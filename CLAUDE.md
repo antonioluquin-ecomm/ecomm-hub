@@ -7,7 +7,7 @@ Este archivo contiene solo lo específico de este proyecto.
 ## Qué es
 
 Hub estático que reúne todas las páginas internas del área de eCommerce en un
-solo lugar, para que no estén dispersas. Un solo `index.html` autocontenido
+solo lugar, para que no estén dispersas. Un solo `index.html` (con hojas UI v3 en `assets/css/`)
 sin backend, sin build step y sin dependencias externas.
 
 ## Stack y arquitectura
