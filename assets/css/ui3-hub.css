@@ -31,13 +31,15 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 }
 .skip-link:focus { transform: none; outline: 2px solid transparent; box-shadow: var(--focus); }
 
-.container { box-sizing: border-box; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-8); }
-.page-header { margin-bottom: var(--s-5); }
-.page-header h1 { margin: 0 0 var(--s-1); font: var(--fw-display) var(--t-2xl)/var(--lh-tight) var(--font-display); letter-spacing: -0.01em; }
-.page-header .subtitle { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: var(--t-md); }
+.container { box-sizing: border-box; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-5) var(--s-6) var(--s-8); }
+
+/* Título a la izquierda y buscador a la derecha, en una sola fila */
+.hub-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-6); }
+.page-header h1 { margin: 0; font: var(--fw-display) var(--t-2xl)/var(--lh-tight) var(--font-display); letter-spacing: -0.01em; }
+.page-header .subtitle { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--t-md); }
 
 /* ─── Buscador ─── */
-.hub-search { display: grid; gap: var(--s-2); max-width: 520px; margin-bottom: var(--s-5); }
+.hub-search { position: relative; width: min(360px, 100%); }
 .hub-search__box { position: relative; }
 .hub-search__icon {
   position: absolute; left: var(--s-3); top: 50%; width: var(--icon-sm); height: var(--icon-sm);
@@ -50,37 +52,32 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
   background: var(--surface-3); color: var(--ink-3); text-align: center;
   font: var(--fw-medium) var(--t-xs)/var(--s-5) var(--font-mono); pointer-events: none;
 }
-.hub-status { min-height: calc(var(--t-sm) * var(--lh-body)); margin: 0; color: var(--ink-3); font-size: var(--t-sm); }
+/* El estado va debajo del campo, sobre el margen reservado: no mueve la grilla al escribir */
+.hub-status { position: absolute; top: calc(100% + var(--s-1)); left: 0; right: 0; margin: 0; color: var(--ink-3); font-size: var(--t-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ─── Tarjetas de herramientas ─── */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+/* ─── Tarjetas de herramientas (compactas, sin marca) ─── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }
 .card {
-  display: flex; flex-direction: column; gap: var(--s-4); min-height: 180px; padding: var(--s-5);
+  display: flex; flex-direction: column; box-sizing: border-box; padding: var(--s-4);
   border-radius: var(--r-3); background: var(--surface); color: var(--ink); box-shadow: var(--ring);
   text-decoration: none;
   transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .card:hover { box-shadow: 0 0 0 2px var(--accent-mid); background: var(--surface); }
 .card:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
-.card__mark {
-  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
-  border-radius: var(--r-2); background: var(--accent-soft); color: var(--accent-ink);
-  font: var(--fw-semibold) var(--t-sm)/1 var(--font-display);
-}
 .card__body { display: flex; flex: 1; flex-direction: column; gap: var(--s-1); min-width: 0; }
-.card__body h2 { margin: 0; font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); }
+.card__body h2 { margin: 0; padding-right: calc(var(--control-sm) - var(--s-2)); font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); }
 .card__body p { margin: 0 0 var(--s-3); flex: 1; color: var(--ink-2); font-size: var(--t-sm); }
 .card__body .ui-pill { align-self: flex-start; }
 
-@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   /* el botón de menú flotante no tapa la ruta */
   .ui-topbar { padding-left: calc(var(--control-lg) + var(--s-6)); }
 }
 @media (max-width: 640px) {
-  .container { padding: var(--s-5) var(--s-4) var(--s-7); }
-  .grid { grid-template-columns: 1fr; }
-  .card { min-height: 0; }
+  .container { padding: var(--s-4) var(--s-4) var(--s-7); }
+  .hub-top { flex-direction: column; align-items: stretch; }
+  .hub-search { width: 100%; }
   .hub-search__key { display: none; }
   .hub-search .ui-input { padding-right: var(--s-3); }
 }
@@ -101,7 +98,7 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 /* ─── Favoritas: la estrella es hermana de la tarjeta, dentro de .card-wrap ─── */
 .card-wrap { position: relative; display: flex; min-width: 0; }
 .card-wrap > .card { flex: 1; min-width: 0; }
-.fav-btn { position: absolute; top: var(--s-3); right: var(--s-3); color: var(--ink-3); }
+.fav-btn { position: absolute; top: var(--s-2); right: var(--s-2); color: var(--ink-3); }
 .fav-btn svg { width: var(--icon-md); height: var(--icon-md); }
 .fav-btn[aria-pressed="true"] { color: var(--accent-ink); }
 .fav-btn[aria-pressed="true"] svg { fill: currentColor; }

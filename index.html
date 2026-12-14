@@ -94,21 +94,23 @@
       </header>
 
       <main class="container" id="main">
-        <div class="page-header">
-          <h1>Hub de herramientas</h1>
-          <p class="subtitle"><span id="heroCount">12</span> herramientas del área de eCommerce en un solo lugar. Seleccioná una tarjeta para abrirla en una pestaña nueva.</p>
-        </div>
-
-        <div class="hub-search">
-          <div class="ui-field">
-            <label class="ui-field__label" for="searchInput">Buscar herramienta</label>
-            <div class="hub-search__box">
-              <svg class="hub-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" class="ui-input" id="searchInput" placeholder="Nombre o descripción" autocomplete="off" aria-keyshortcuts="/">
-              <span class="hub-search__key" aria-hidden="true">/</span>
-            </div>
+        <div class="hub-top">
+          <div class="page-header">
+            <h1>Hub de herramientas</h1>
+            <p class="subtitle"><span id="heroCount">12</span> herramientas del área de eCommerce.</p>
           </div>
-          <p class="hub-status" id="resultsStatus" role="status" aria-live="polite"></p>
+
+          <div class="hub-search">
+            <div class="ui-field">
+              <label class="ui-field__label" for="searchInput">Buscar herramienta</label>
+              <div class="hub-search__box">
+                <svg class="hub-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="ui-input" id="searchInput" placeholder="Nombre o descripción" autocomplete="off" aria-keyshortcuts="/">
+                <span class="hub-search__key" aria-hidden="true">/</span>
+              </div>
+            </div>
+            <p class="hub-status" id="resultsStatus" role="status" aria-live="polite"></p>
+          </div>
         </div>
 
         <section class="hub-recent" id="recentBox" aria-labelledby="recentTitle" hidden>
@@ -122,7 +124,6 @@
         <nav class="grid" id="grid" aria-label="Herramientas del área de eCommerce">
 
       <a class="card" data-category="vtex" data-name="VTEX Control Center" data-desc="Gestión de catálogo, stock, OMS y categorías para tiendas VTEX." href="https://vtex-control-center-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">VC</div>
         <div class="card__body">
           <h2>VTEX Control Center</h2>
           <p>Gestión de catálogo, stock, OMS y categorías para tiendas VTEX.</p>
@@ -132,7 +133,6 @@
       </a>
 
       <a class="card" data-category="gestion" data-name="Commerce Hub" data-desc="Calendario comercial de campañas y eventos de eCommerce." href="https://commerce-hub-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">CH</div>
         <div class="card__body">
           <h2>Commerce Hub</h2>
           <p>Calendario comercial de campañas y eventos de eCommerce.</p>
@@ -142,7 +142,6 @@
       </a>
 
       <a class="card" data-category="gestion" data-name="Project Control Center" data-desc="Sistema de seguimiento de proyectos e incidencias del equipo." href="https://project-control-center-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">PC</div>
         <div class="card__body">
           <h2>Project Control Center</h2>
           <p>Sistema de seguimiento de proyectos e incidencias del equipo.</p>
@@ -152,7 +151,6 @@
       </a>
 
       <a class="card" data-category="vtex" data-name="Marketplace Portal" data-desc="Hub central del Marketplace Sporting: sellers, tarifas y backlog." href="https://marketplace-portal-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">MP</div>
         <div class="card__body">
           <h2>Marketplace Portal</h2>
           <p>Hub central del Marketplace Sporting: sellers, tarifas y backlog.</p>
@@ -162,7 +160,6 @@
       </a>
 
       <a class="card" data-category="operacion" data-name="Customer Service CC" data-desc="Panel de auditoría y métricas del equipo de servicio al cliente." href="https://customer-service-control-center-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">CS</div>
         <div class="card__body">
           <h2>Customer Service CC</h2>
           <p>Panel de auditoría y métricas del equipo de servicio al cliente.</p>
@@ -172,7 +169,6 @@
       </a>
 
       <a class="card" data-category="operacion" data-name="Correos Transaccionales" data-desc="Gestión y previsualización de plantillas de correos transaccionales." href="https://correos-transaccionales-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">CT</div>
         <div class="card__body">
           <h2>Correos Transaccionales</h2>
           <p>Gestión y previsualización de plantillas de correos transaccionales.</p>
@@ -182,7 +178,6 @@
       </a>
 
       <a class="card" data-category="vtex" data-name="VTEX Bookmarklets" data-desc="Suite de herramientas de auditoría para ejecutar en el admin VTEX." href="https://vtex-bookmarklets-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">BK</div>
         <div class="card__body">
           <h2>VTEX Bookmarklets</h2>
           <p>Suite de herramientas de auditoría para ejecutar en el admin VTEX.</p>
@@ -192,7 +187,6 @@
       </a>
 
       <a class="card" data-category="diseno" data-name="Design Hub" data-desc="Sistema de diseño y componentes UI del área." href="https://design-hub-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">DH</div>
         <div class="card__body">
           <h2>Design Hub</h2>
           <p>Sistema de diseño y componentes UI del área.</p>
@@ -202,7 +196,6 @@
       </a>
 
       <a class="card" data-category="operacion" data-name="Ventas Personalizadas" data-desc="Re-contacto de clientes, ventas por consulta y aprobación de pago hasta que el pedido entra a VTEX. (En curso)" href="https://ventas-personalizadas-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">VP</div>
         <div class="card__body">
           <h2>Ventas Personalizadas</h2>
           <p>Re-contacto de clientes, ventas por consulta y aprobación de pago hasta que el pedido entra a VTEX. (En curso)</p>
@@ -212,7 +205,6 @@
       </a>
 
       <a class="card" data-category="docs" data-name="Ecommerce Docs" data-desc="Documentación de procesos, modelos de negocio y plataformas del ecosistema eCommerce." href="https://ecommerce-docs-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">ED</div>
         <div class="card__body">
           <h2>Ecommerce Docs</h2>
           <p>Documentación de procesos, modelos de negocio y plataformas del ecosistema eCommerce.</p>
@@ -222,7 +214,6 @@
       </a>
 
       <a class="card" data-category="gestion" data-name="Productos Web" data-desc="Procesos del equipo de Productos Web: catalogación de pendientes de PIM y, próximamente, perdidos." href="https://productos-web-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">PW</div>
         <div class="card__body">
           <h2>Productos Web</h2>
           <p>Procesos del equipo de Productos Web: catalogación de pendientes de PIM y, próximamente, perdidos.</p>
@@ -232,7 +223,6 @@
       </a>
 
       <a class="card" data-category="gestion" data-name="Agentes eComm" data-desc="Backend de identidad centralizado: usuarios, apps, roles y accesos de todo el ecosistema." href="https://agentes-ecomm.netlify.app/" target="_blank" rel="noopener">
-        <div class="card__mark" aria-hidden="true">AE</div>
         <div class="card__body">
           <h2>Agentes eComm</h2>
           <p>Backend de identidad centralizado: usuarios, apps, roles y accesos de todo el ecosistema.</p>
