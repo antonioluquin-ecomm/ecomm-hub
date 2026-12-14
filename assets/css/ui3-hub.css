@@ -90,3 +90,18 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 
 /* display de .grid y .card pisaría el atributo hidden */
 .grid[hidden], .card[hidden] { display: none; }
+
+/* Filtro activo: aria-pressed (los botones filtran, no cambian de página); mismo aspecto que el ítem activo del menú */
+.ui-nav__item[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: var(--fw-semibold); }
+.ui-nav__item[aria-pressed="true"] .ui-nav__badge { background: var(--surface); color: var(--accent-ink); }
+
+/* Menú cerrado: fuera de pantalla y fuera del orden de tabulación (visibility espera a que termine el desplazamiento) */
+@media (max-width: 900px) {
+  .ui-rail:not(.open) { visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow); }
+}
+@media (min-width: 901px) {
+  html[data-app="hub"][data-sidebar="collapsed"] .ui-rail { visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-rail:not(.open), html[data-app="hub"][data-sidebar="collapsed"] .ui-rail { transition: none; }
+}
