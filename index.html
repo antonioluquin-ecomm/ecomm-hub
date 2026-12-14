@@ -295,6 +295,7 @@
     var resultsStatus = document.getElementById('resultsStatus');
     document.getElementById('heroCount').textContent = cards.length;
     var activeFilter = 'all';
+    var nextCard = null;
 
     navItems.forEach(function(item) {
       var k = item.dataset.filter;
@@ -309,16 +310,23 @@
     function applyFilters() {
       var query = normalize(searchInput.value.trim());
       var visible = 0;
+      var first = null;
       cards.forEach(function(card) {
         var okCat = activeFilter === 'all' || card.dataset.category === activeFilter;
         var okQuery = query === '' || normalize(card.dataset.name + ' ' + card.dataset.desc).includes(query);
         var show = okCat && okQuery;
         card.hidden = !show;
-        if (show) visible++;
+        if (show) { visible++; if (!first) first = card; }
+        card.removeAttribute('data-next');
       });
+      /* Con texto en el buscador, Enter abre la primera coincidencia: se marca cuál es */
+      nextCard = query !== '' ? first : null;
+      if (nextCard) nextCard.setAttribute('data-next', '');
       grid.hidden = visible === 0;
       emptyState.hidden = visible !== 0;
-      resultsStatus.textContent = visible === cards.length ? '' : visible + ' de ' + cards.length + ' herramientas';
+      var msg = visible === cards.length ? '' : visible + ' de ' + cards.length + ' herramientas';
+      if (nextCard) msg += (msg ? '. ' : '') + 'Enter abre ' + nextCard.dataset.name;
+      resultsStatus.textContent = msg;
     }
 
     /* Estado en la URL (#cat=vtex&q=texto): se puede compartir y funciona Atrás */
@@ -349,6 +357,9 @@
 
     navItems.forEach(function(item) {
       item.addEventListener('click', function() { setFilter(item.dataset.filter); writeHash(true); setMobileMenu(false); });
+    });
+    searchInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' && nextCard) { event.preventDefault(); nextCard.click(); }
     });
     searchInput.addEventListener('input', function() { applyFilters(); writeHash(false); });
     document.getElementById('clearFilters').addEventListener('click', function() {

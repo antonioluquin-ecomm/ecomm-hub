@@ -94,3 +94,6 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 /* Filtro activo: aria-pressed (los botones filtran, no cambian de página); mismo aspecto que el ítem activo del menú */
 .ui-nav__item[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: var(--fw-semibold); }
 .ui-nav__item[aria-pressed="true"] .ui-nav__badge { background: var(--surface); color: var(--accent-ink); }
+
+/* Primera coincidencia de la búsqueda: es la que abre Enter */
+.card[data-next] { box-shadow: 0 0 0 2px var(--accent); }

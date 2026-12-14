@@ -7,6 +7,7 @@
 - Buscador con etiqueta visible; las tarjetas ya no usan flechas ni etiquetas en mayúsculas; los filtros usan el atributo `hidden`.
 - Accesibilidad: el menú cerrado (móvil o contraído) sale del orden de tabulación; los filtros usan `aria-pressed`; la página sigue funcionando si el navegador bloquea `localStorage`.
 - El filtro y la búsqueda quedan en la URL (`#cat=vtex&q=texto`): se pueden compartir y el botón Atrás vuelve al estado anterior.
+- Con texto en el buscador, Enter abre la primera coincidencia en una pestaña nueva; esa tarjeta se resalta y el estado lo anuncia ("Enter abre ...").
 - Nuevo `tools/check-links.py`: verifica que las URLs de las tarjetas respondan (herramienta local, no se publica).
 - El menú cerrado sale del orden de tabulación desde el CSS compartido (`ui3-rail.css`, corregido en `project-standards`); se quitó el parche local.
 - Las 12 tarjetas conservan sin cambios nombre, descripción, categoría y URL; solo cambió su marcado.
