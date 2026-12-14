@@ -469,42 +469,42 @@
 /* eCommerce Hub */
 .ui3[data-app="hub"],
 [data-app="hub"] .ui3 {
-  --hue: 110;
-  --canvas: oklch(0.955 0.011 110);
-  --surface: oklch(0.995 0.003 110);
-  --surface-2: oklch(0.968 0.008 110);
-  --surface-3: oklch(0.935 0.013 110);
-  --line: oklch(0.905 0.012 110);
-  --line-strong: oklch(0.66 0.016 110);
-  --ink: oklch(0.22 0.025 110);
-  --ink-2: oklch(0.4 0.025 110);
-  --ink-3: oklch(0.48 0.022 110);
-  --accent: oklch(0.5 0.107 110);
-  --accent-hover: oklch(0.45 0.096 110);
-  --accent-ink: oklch(0.38 0.081 110);
-  --accent-soft: oklch(0.945 0.040 110);
-  --accent-mid: oklch(0.86 0.090 110);
-  --on-accent: oklch(0.99 0.004 110);
+  --hue: 60;
+  --canvas: oklch(0.955 0.011 60);
+  --surface: oklch(0.995 0.003 60);
+  --surface-2: oklch(0.968 0.008 60);
+  --surface-3: oklch(0.935 0.013 60);
+  --line: oklch(0.905 0.012 60);
+  --line-strong: oklch(0.66 0.016 60);
+  --ink: oklch(0.22 0.025 60);
+  --ink-2: oklch(0.4 0.025 60);
+  --ink-3: oklch(0.48 0.022 60);
+  --accent: oklch(0.5 0.115 60);
+  --accent-hover: oklch(0.45 0.103 60);
+  --accent-ink: oklch(0.38 0.087 60);
+  --accent-soft: oklch(0.945 0.034 60);
+  --accent-mid: oklch(0.86 0.090 60);
+  --on-accent: oklch(0.99 0.004 60);
 }
 [data-theme="dark"] .ui3[data-app="hub"],
 [data-theme="dark"] [data-app="hub"] .ui3,
 [data-theme="dark"][data-app="hub"] .ui3 {
-  --hue: 110;
-  --canvas: oklch(0.17 0.016 110);
-  --surface: oklch(0.225 0.020 110);
-  --surface-2: oklch(0.26 0.022 110);
-  --surface-3: oklch(0.3 0.024 110);
-  --line: oklch(0.32 0.022 110);
-  --line-strong: oklch(0.52 0.024 110);
-  --ink: oklch(0.96 0.008 110);
-  --ink-2: oklch(0.8 0.014 110);
-  --ink-3: oklch(0.7 0.016 110);
-  --accent: oklch(0.74 0.150 110);
-  --accent-hover: oklch(0.8 0.140 110);
-  --accent-ink: oklch(0.86 0.100 110);
-  --accent-soft: oklch(0.31 0.066 110);
-  --accent-mid: oklch(0.42 0.090 110);
-  --on-accent: oklch(0.18 0.030 110);
+  --hue: 60;
+  --canvas: oklch(0.17 0.016 60);
+  --surface: oklch(0.225 0.020 60);
+  --surface-2: oklch(0.26 0.022 60);
+  --surface-3: oklch(0.3 0.024 60);
+  --line: oklch(0.32 0.022 60);
+  --line-strong: oklch(0.52 0.024 60);
+  --ink: oklch(0.96 0.008 60);
+  --ink-2: oklch(0.8 0.014 60);
+  --ink-3: oklch(0.7 0.016 60);
+  --accent: oklch(0.74 0.150 60);
+  --accent-hover: oklch(0.8 0.138 60);
+  --accent-ink: oklch(0.86 0.092 60);
+  --accent-soft: oklch(0.31 0.070 60);
+  --accent-mid: oklch(0.42 0.097 60);
+  --on-accent: oklch(0.18 0.030 60);
 }
 /* ─── Compatibilidad: nombres viejos de main.css apuntan a los v3 dentro de .ui3.
    Se eliminan cuando toda la app use los nombres nuevos. ─── */
