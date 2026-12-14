@@ -14,15 +14,16 @@ sin backend, sin build step y sin dependencias externas.
 
 - Frontend: HTML/CSS/Vanilla JS · GitHub Pages
 - Sin backend, sin GAS, sin Google Sheets, sin autenticación
-- `index.html` es autocontenido: CSS inline en `<style>`, JS inline en `<script>`
-- Fonts: DM Sans desde Google Fonts (única dependencia externa)
+- `index.html` lleva el HTML y el JS inline en `<script>`; el CSS vive en `assets/css/` (excepción autorizada para usar UI v3)
+- Estilos: UI v3 del ecosistema. `assets/css/ui3-{tokens,core,forms,data,rail,topbar}.css` son copias generadas por `../project-standards/ui3/sync.py` (no se editan a mano); `assets/css/ui3-hub.css` es la hoja propia, solo con tokens
+- Fonts: Bricolage Grotesque, Geist y Geist Mono desde Google Fonts (única dependencia externa)
 
 ## Reglas específicas
 
-- **`index.html` es autocontenido** — no agregar archivos CSS/JS separados sin consultar.
+- **No agregar más archivos CSS/JS** además de `assets/css/ui3-*.css` sin consultar. Sin estilos en línea ni colores escritos a mano: solo tokens.
 - **No hacer push** sin confirmación explícita del usuario.
 - **No agregar backend ni auth** — es y debe ser estático puro.
-- **Freeze zone: sección de cards** — la lista de proyectos (7 `<a class="card">`) no se edita sin autorización explícita (nombres, URLs, descripciones son datos validados).
+- **Freeze zone: sección de cards** — la lista de proyectos (12 `<a class="card">`) no se edita sin autorización explícita (nombres, URLs, descripciones son datos validados).
 - Sin versionado embebido en config.js (no existe). Actualizar `CHANGELOG.md` al hacer cambios funcionales.
 
 ## Documentación estándar compartida

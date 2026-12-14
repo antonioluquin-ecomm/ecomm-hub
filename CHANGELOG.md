@@ -1,5 +1,12 @@
 # Changelog — eComm Hub
 
+## [Unreleased] — 2026-12-14
+
+- Migración al sistema de diseño UI v3 (`data-app="hub"`, tono 110): menú lateral con las categorías como filtros, barra superior con ruta y modo claro/oscuro, y contenido con tokens compartidos. Se reemplazó todo el CSS propio anterior por `assets/css/ui3-*.css` (copias de `project-standards/ui3` vía `sync.py`) y `assets/css/ui3-hub.css` (solo tokens).
+- Tipografía: Bricolage Grotesque y Geist en lugar de DM Sans.
+- Buscador con etiqueta visible; las tarjetas ya no usan flechas ni etiquetas en mayúsculas; los filtros usan el atributo `hidden`.
+- Las 12 tarjetas conservan sin cambios nombre, descripción, categoría y URL; solo cambió su marcado.
+
 ## [Unreleased] — 2026-10-19
 
 - Card "Catalogación de Productos" pasa a "Productos Web", con la URL nueva (https://productos-web-ecomm.netlify.app/). La URL vieja redirige a la nueva.

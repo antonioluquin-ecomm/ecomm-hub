@@ -9,7 +9,7 @@ Hub estático que reúne todas las páginas y herramientas internas del área de
 ## Stack
 
 - Frontend: HTML/CSS/Vanilla JS · GitHub Pages
-- Sin backend, sin build step, sin dependencias
+- Sin backend, sin build step. Estilos UI v3 en `assets/css/` (copias de `project-standards/ui3`, se actualizan con `sync.py`)
 
 ## URL
 
@@ -24,5 +24,5 @@ Abrir la URL. Clic en la tarjeta del proyecto deseado.
 ## Cómo validar
 
 - Todos los links abren en nueva pestaña
-- Toggle de tema (☾/☀) funciona y persiste al recargar
+- Toggle de tema (ícono de luna/sol) funciona y persiste al recargar
 - El layout es responsive en mobile
