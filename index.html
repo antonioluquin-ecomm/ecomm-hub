@@ -109,6 +109,14 @@
           <p class="hub-status" id="resultsStatus" role="status" aria-live="polite"></p>
         </div>
 
+        <section class="hub-recent" id="recentBox" aria-labelledby="recentTitle" hidden>
+          <div class="hub-recent__head">
+            <h2 id="recentTitle">Abiertas recientemente</h2>
+            <button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="clearRecent">Borrar historial</button>
+          </div>
+          <ul class="hub-recent__list" id="recentList"></ul>
+        </section>
+
         <nav class="grid" id="grid" aria-label="Herramientas del área de eCommerce">
 
       <a class="card" data-category="vtex" data-name="VTEX Control Center" data-desc="Gestión de catálogo, stock, OMS y categorías para tiendas VTEX." href="https://vtex-control-center-ecomm.netlify.app/" target="_blank" rel="noopener">
@@ -242,6 +250,8 @@
         </div>
       </main>
 
+      <p class="ui-sr" id="liveMsg" role="status" aria-live="polite"></p>
+
       <footer class="hub-foot">© eCommerce · antonioluquin-ecomm</footer>
     </div>
   </div>
@@ -288,10 +298,98 @@
 
     /* Búsqueda y filtro por categoría */
     var cards = Array.from(document.querySelectorAll('.card'));
+    var grid = document.getElementById('grid');
+    var liveMsg = document.getElementById('liveMsg');
+
+    /* Favoritas y recientes: se guardan en este navegador (por nombre de herramienta) */
+    function loadList(key) {
+      try {
+        var v = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(v) ? v.filter(function(x) { return typeof x === 'string'; }) : [];
+      } catch (_) { return []; }
+    }
+    var favs = loadList('hub_favs');
+    var recents = loadList('hub_recent');
+    var MAX_RECENT = 4;
+    var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+
+    /* La estrella es un botón hermano de la tarjeta (un botón dentro de un enlace no es válido) */
+    var wraps = cards.map(function(card) {
+      var wrap = document.createElement('div');
+      wrap.className = 'card-wrap';
+      card.parentNode.insertBefore(wrap, card);
+      wrap.appendChild(card);
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon fav-btn';
+      star.innerHTML = STAR;
+      star.addEventListener('click', function() { toggleFav(card.dataset.name); });
+      wrap.appendChild(star);
+      card.addEventListener('click', function() { addRecent(card.dataset.name); });
+      card.addEventListener('auxclick', function(e) { if (e.button === 1) addRecent(card.dataset.name); });
+      return wrap;
+    });
+
+    function renderFavs() {
+      wraps.forEach(function(wrap, i) {
+        var name = cards[i].dataset.name;
+        var on = favs.indexOf(name) !== -1;
+        var star = wrap.querySelector('.fav-btn');
+        star.setAttribute('aria-pressed', String(on));
+        star.setAttribute('aria-label', 'Favorita: ' + name);
+        star.title = on ? 'Quitar de favoritas' : 'Marcar como favorita';
+      });
+      /* favoritas primero, el resto en su orden original */
+      var order = wraps.filter(function(w, i) { return favs.indexOf(cards[i].dataset.name) !== -1; })
+        .concat(wraps.filter(function(w, i) { return favs.indexOf(cards[i].dataset.name) === -1; }));
+      order.forEach(function(w) { grid.appendChild(w); });
+    }
+    function toggleFav(name) {
+      var i = favs.indexOf(name);
+      if (i === -1) favs.push(name); else favs.splice(i, 1);
+      store('hub_favs', JSON.stringify(favs));
+      renderFavs();
+      applyFilters();
+      liveMsg.textContent = name + (i === -1 ? ' agregada a favoritas' : ' quitada de favoritas');
+    }
+
+    var recentBox = document.getElementById('recentBox');
+    var recentList = document.getElementById('recentList');
+    function renderRecents() {
+      recentList.textContent = '';
+      var shown = 0;
+      recents.forEach(function(name) {
+        var card = cards.find(function(c) { return c.dataset.name === name; });
+        if (!card) return;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.className = 'hub-recent__link';
+        a.href = card.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = name;
+        a.addEventListener('click', function() { addRecent(name); });
+        li.appendChild(a);
+        recentList.appendChild(li);
+        shown++;
+      });
+      recentBox.hidden = shown === 0 || searchInput.value.trim() !== '' || activeFilter !== 'all';
+    }
+    function addRecent(name) {
+      recents = [name].concat(recents.filter(function(n) { return n !== name; })).slice(0, MAX_RECENT);
+      store('hub_recent', JSON.stringify(recents));
+      renderRecents();
+    }
+    document.getElementById('clearRecent').addEventListener('click', function() {
+      recents = [];
+      store('hub_recent', '[]');
+      renderRecents();
+      liveMsg.textContent = 'Historial borrado';
+      searchInput.focus();
+    });
     var navItems = Array.from(document.querySelectorAll('[data-filter]'));
     var searchInput = document.getElementById('searchInput');
     var emptyState = document.getElementById('emptyState');
-    var grid = document.getElementById('grid');
     var resultsStatus = document.getElementById('resultsStatus');
     document.getElementById('heroCount').textContent = cards.length;
     var activeFilter = 'all';
@@ -315,7 +413,7 @@
         var okCat = activeFilter === 'all' || card.dataset.category === activeFilter;
         var okQuery = query === '' || normalize(card.dataset.name + ' ' + card.dataset.desc).includes(query);
         var show = okCat && okQuery;
-        card.hidden = !show;
+        card.parentNode.hidden = !show;
         if (show) { visible++; if (!first) first = card; }
         card.removeAttribute('data-next');
       });
@@ -327,6 +425,7 @@
       var msg = visible === cards.length ? '' : visible + ' de ' + cards.length + ' herramientas';
       if (nextCard) msg += (msg ? '. ' : '') + 'Enter abre ' + nextCard.dataset.name;
       resultsStatus.textContent = msg;
+      renderRecents();
     }
 
     /* Estado en la URL (#cat=vtex&q=texto): se puede compartir y funciona Atrás */
@@ -371,6 +470,7 @@
       setFilter(st.cat);
     }
     window.addEventListener('popstate', restoreFromHash);
+    renderFavs();
     restoreFromHash();
     document.addEventListener('keydown', function(event) {
       var isTyping = /input|textarea|select/i.test(document.activeElement.tagName);

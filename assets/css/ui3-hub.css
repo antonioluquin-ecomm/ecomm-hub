@@ -89,7 +89,7 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 .ui-rail__scroll { overflow-x: hidden; }
 
 /* display de .grid y .card pisaría el atributo hidden */
-.grid[hidden], .card[hidden] { display: none; }
+.grid[hidden], .card-wrap[hidden], .hub-recent[hidden] { display: none; }
 
 /* Filtro activo: aria-pressed (los botones filtran, no cambian de página); mismo aspecto que el ítem activo del menú */
 .ui-nav__item[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: var(--fw-semibold); }
@@ -97,3 +97,25 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 
 /* Primera coincidencia de la búsqueda: es la que abre Enter */
 .card[data-next] { box-shadow: 0 0 0 2px var(--accent); }
+
+/* ─── Favoritas: la estrella es hermana de la tarjeta, dentro de .card-wrap ─── */
+.card-wrap { position: relative; display: flex; min-width: 0; }
+.card-wrap > .card { flex: 1; min-width: 0; }
+.fav-btn { position: absolute; top: var(--s-3); right: var(--s-3); color: var(--ink-3); }
+.fav-btn svg { width: var(--icon-md); height: var(--icon-md); }
+.fav-btn[aria-pressed="true"] { color: var(--accent-ink); }
+.fav-btn[aria-pressed="true"] svg { fill: currentColor; }
+
+/* ─── Abiertas recientemente ─── */
+.hub-recent { margin-bottom: var(--s-5); }
+.hub-recent__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-2); }
+.hub-recent__head h2 { margin: 0; color: var(--ink-2); font: var(--fw-semibold) var(--t-sm)/var(--lh-snug) var(--font-ui); }
+.hub-recent__list { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.hub-recent__link {
+  display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--s-4);
+  border-radius: var(--r-pill); background: var(--surface); color: var(--ink); box-shadow: var(--ring);
+  font: var(--fw-medium) var(--t-sm)/1 var(--font-ui); text-decoration: none;
+  transition: box-shadow var(--dur) var(--ease);
+}
+.hub-recent__link:hover { box-shadow: 0 0 0 2px var(--accent-mid); }
+.hub-recent__link:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus); }
