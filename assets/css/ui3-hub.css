@@ -119,3 +119,13 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 }
 .hub-recent__link:hover { box-shadow: 0 0 0 2px var(--accent-mid); }
 .hub-recent__link:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus); }
+
+/* Sin JavaScript solo quedan las tarjetas (enlaces): se ocultan filtros, buscador y controles que no funcionarían */
+html:not(.js) .ui-rail, html:not(.js) .ui-rail-toggle, html:not(.js) .ui-rail-overlay,
+html:not(.js) .ui-topbar__collapse, html:not(.js) #themeBtn, html:not(.js) .hub-search { display: none; }
+html:not(.js)[data-app="hub"] .shell:has(> .ui-rail) { margin-left: 0; }
+html:not(.js) .ui-topbar { padding-left: var(--s-6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .hub-recent__link { transition: none; }
+}

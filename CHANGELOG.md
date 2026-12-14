@@ -8,6 +8,7 @@
 - Accesibilidad: el menú cerrado (móvil o contraído) sale del orden de tabulación; los filtros usan `aria-pressed`; la página sigue funcionando si el navegador bloquea `localStorage`.
 - El filtro y la búsqueda quedan en la URL (`#cat=vtex&q=texto`): se pueden compartir y el botón Atrás vuelve al estado anterior.
 - Favoritas: cada tarjeta tiene una estrella (botón con `aria-pressed`); las favoritas se muestran primero. Abiertas recientemente: hasta 4 herramientas abiertas desde el hub, con botón para borrar el historial; se oculta mientras hay búsqueda o filtro. Ambas se guardan solo en este navegador (`hub_favs`, `hub_recent` en `localStorage`) y la página funciona igual si el almacenamiento falla o tiene datos inválidos.
+- Sin JavaScript solo se muestran las tarjetas (enlaces), sin filtros, buscador ni controles inertes; las tarjetas respetan `prefers-reduced-motion`; `.claude/` queda fuera del repo.
 - Con texto en el buscador, Enter abre la primera coincidencia en una pestaña nueva; esa tarjeta se resalta y el estado lo anuncia ("Enter abre ...").
 - Nuevo `tools/check-links.py`: verifica que las URLs de las tarjetas respondan (herramienta local, no se publica).
 - El menú cerrado sale del orden de tabulación desde el CSS compartido (`ui3-rail.css`, corregido en `project-standards`); se quitó el parche local.

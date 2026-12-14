@@ -8,6 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
   <script>
     (function() {
+      /* Sin esta clase (JavaScript desactivado) se ocultan los controles que dependen de JS */
+      document.documentElement.classList.add('js');
       function get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
       var t = get('hub_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', t);

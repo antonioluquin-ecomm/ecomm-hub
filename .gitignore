@@ -16,3 +16,6 @@ Thumbs.db
 *.docx
 *.xlsx
 *.pdf
+
+# Configuración local de Claude Code (rutas propias)
+.claude/
