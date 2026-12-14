@@ -1,0 +1,92 @@
+/* ============================================================
+   UI v3 - eCommerce Hub: layout y componentes propios de la app.
+   Requiere ui3-tokens.css, core, forms, data, rail y topbar (copias de
+   project-standards/ui3, no se editan aca). La app declara data-app="hub".
+   Solo tokens: sin colores escritos a mano.
+   ============================================================ */
+
+html[data-app="hub"] { --topbar-height: 56px; }
+html[data-app="hub"] body {
+  margin: 0; min-height: 100vh;
+  background: var(--canvas); color: var(--ink);
+  font: var(--fw-regular) var(--t-md)/var(--lh-body) var(--font-ui);
+}
+
+/* ─── Estructura: menú fijo y contenido ─── */
+html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh; margin-left: var(--sidebar-w); }
+.main { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 901px) {
+  html[data-app="hub"][data-sidebar="collapsed"] .shell:has(> .ui-rail) { margin-left: 0; }
+}
+@media (max-width: 900px) {
+  html[data-app="hub"] .shell:has(> .ui-rail) { margin-left: 0; }
+}
+
+.skip-link {
+  position: fixed; top: var(--s-3); left: var(--s-3); z-index: var(--z-tooltip);
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-2);
+  background: var(--accent); color: var(--on-accent);
+  font: var(--fw-semibold) var(--t-sm)/var(--lh-snug) var(--font-ui); text-decoration: none;
+  transform: translateY(calc(-100% - var(--s-4)));
+}
+.skip-link:focus { transform: none; outline: 2px solid transparent; box-shadow: var(--focus); }
+
+.container { box-sizing: border-box; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-8); }
+.page-header { margin-bottom: var(--s-5); }
+.page-header h1 { margin: 0 0 var(--s-1); font: var(--fw-display) var(--t-2xl)/var(--lh-tight) var(--font-display); letter-spacing: -0.01em; }
+.page-header .subtitle { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: var(--t-md); }
+
+/* ─── Buscador ─── */
+.hub-search { display: grid; gap: var(--s-2); max-width: 520px; margin-bottom: var(--s-5); }
+.hub-search__box { position: relative; }
+.hub-search__icon {
+  position: absolute; left: var(--s-3); top: 50%; width: var(--icon-sm); height: var(--icon-sm);
+  transform: translateY(-50%); color: var(--ink-3); pointer-events: none;
+}
+.hub-search .ui-input { padding-left: calc(var(--s-3) + var(--icon-sm) + var(--s-2)); padding-right: calc(var(--s-7) + var(--s-3)); }
+.hub-search__key {
+  position: absolute; right: var(--s-3); top: 50%; transform: translateY(-50%);
+  min-width: var(--s-5); padding: 0 var(--s-1); border-radius: var(--s-1);
+  background: var(--surface-3); color: var(--ink-3); text-align: center;
+  font: var(--fw-medium) var(--t-xs)/var(--s-5) var(--font-mono); pointer-events: none;
+}
+.hub-status { min-height: calc(var(--t-sm) * var(--lh-body)); margin: 0; color: var(--ink-3); font-size: var(--t-sm); }
+
+/* ─── Tarjetas de herramientas ─── */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.card {
+  display: flex; flex-direction: column; gap: var(--s-4); min-height: 180px; padding: var(--s-5);
+  border-radius: var(--r-3); background: var(--surface); color: var(--ink); box-shadow: var(--ring);
+  text-decoration: none;
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.card:hover { box-shadow: 0 0 0 2px var(--accent-mid); background: var(--surface); }
+.card:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
+.card__mark {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: var(--r-2); background: var(--accent-soft); color: var(--accent-ink);
+  font: var(--fw-semibold) var(--t-sm)/1 var(--font-display);
+}
+.card__body { display: flex; flex: 1; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.card__body h2 { margin: 0; font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); }
+.card__body p { margin: 0 0 var(--s-3); flex: 1; color: var(--ink-2); font-size: var(--t-sm); }
+.card__body .ui-pill { align-self: flex-start; }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  /* el botón de menú flotante no tapa la ruta */
+  .ui-topbar { padding-left: calc(var(--control-lg) + var(--s-6)); }
+}
+@media (max-width: 640px) {
+  .container { padding: var(--s-5) var(--s-4) var(--s-7); }
+  .grid { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+  .hub-search__key { display: none; }
+  .hub-search .ui-input { padding-right: var(--s-3); }
+}
+
+.hub-foot { padding: var(--s-5) var(--s-6); color: var(--ink-3); font-size: var(--t-xs); }
+.ui-rail__scroll { overflow-x: hidden; }
+
+/* display de .grid y .card pisaría el atributo hidden */
+.grid[hidden], .card[hidden] { display: none; }
