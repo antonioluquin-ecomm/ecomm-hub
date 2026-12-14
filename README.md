@@ -24,6 +24,7 @@ Abrir la URL. Clic en la tarjeta del proyecto deseado.
 ## Cómo validar
 
 - Antes de publicar: `python tools/check-links.py` (verifica que las 12 URLs respondan)
+- "Ordenar por" (hub, nombre o categoría) y vista Tarjetas o Lista; se recuerdan en el navegador. La búsqueda resalta lo que coincide
 - Estrella en cada tarjeta para marcarla favorita (se muestra primero) y fila "Abiertas recientemente"; se guardan en el navegador, no se comparten entre equipos
 - Con texto en el buscador, Enter abre la tarjeta resaltada (la primera coincidencia)
 - Un enlace como `.../ecomm-hub/#cat=vtex&q=bookmark` abre el hub ya filtrado

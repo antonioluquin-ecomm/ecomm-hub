@@ -31,15 +31,17 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 }
 .skip-link:focus { transform: none; outline: 2px solid transparent; box-shadow: var(--focus); }
 
-.container { box-sizing: border-box; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-5) var(--s-6) var(--s-8); }
+.container { box-sizing: border-box; flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--s-3) var(--s-6) var(--s-6); }
 
 /* Título a la izquierda y buscador a la derecha, en una sola fila */
-.hub-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-6); }
+.hub-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-5); }
 .page-header h1 { margin: 0; font: var(--fw-display) var(--t-2xl)/var(--lh-tight) var(--font-display); letter-spacing: -0.01em; }
 .page-header .subtitle { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--t-md); }
 
 /* ─── Buscador ─── */
-.hub-search { position: relative; width: min(360px, 100%); }
+.hub-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3); }
+.hub-sort { width: 176px; }
+.hub-search { position: relative; width: 280px; max-width: 100%; }
 .hub-search__box { position: relative; }
 .hub-search__icon {
   position: absolute; left: var(--s-3); top: 50%; width: var(--icon-sm); height: var(--icon-sm);
@@ -53,12 +55,12 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
   font: var(--fw-medium) var(--t-xs)/var(--s-5) var(--font-mono); pointer-events: none;
 }
 /* El estado va debajo del campo, sobre el margen reservado: no mueve la grilla al escribir */
-.hub-status { position: absolute; top: calc(100% + var(--s-1)); left: 0; right: 0; margin: 0; color: var(--ink-3); font-size: var(--t-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-status { position: absolute; top: 100%; left: 0; right: 0; margin: 0; color: var(--ink-3); font-size: var(--t-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ─── Tarjetas de herramientas (compactas, sin marca) ─── */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-3); }
 .card {
-  display: flex; flex-direction: column; box-sizing: border-box; padding: var(--s-4);
+  display: flex; flex-direction: column; box-sizing: border-box; padding: var(--s-3) var(--s-4);
   border-radius: var(--r-3); background: var(--surface); color: var(--ink); box-shadow: var(--ring);
   text-decoration: none;
   transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
@@ -67,7 +69,7 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 .card:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
 .card__body { display: flex; flex: 1; flex-direction: column; gap: var(--s-1); min-width: 0; }
 .card__body h2 { margin: 0; padding-right: calc(var(--control-sm) - var(--s-2)); font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); }
-.card__body p { margin: 0 0 var(--s-3); flex: 1; color: var(--ink-2); font-size: var(--t-sm); }
+.card__body p { margin: 0 0 var(--s-1); flex: 1; color: var(--ink-2); font-size: var(--t-sm); }
 .card__body .ui-pill { align-self: flex-start; }
 
 @media (max-width: 900px) {
@@ -77,9 +79,25 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 @media (max-width: 640px) {
   .container { padding: var(--s-4) var(--s-4) var(--s-7); }
   .hub-top { flex-direction: column; align-items: stretch; }
+  .hub-tools { flex-direction: column; align-items: stretch; }
+  .hub-sort { width: 100%; }
+  .hub-view { display: none; }
   .hub-search { width: 100%; }
   .hub-search__key { display: none; }
   .hub-search .ui-input { padding-right: var(--s-3); }
+}
+
+/* ─── Coincidencias resaltadas al buscar ─── */
+mark.hit { padding: 0 2px; border-radius: 2px; background: var(--accent-mid); color: inherit; }
+
+/* ─── Vista en lista (solo en pantallas anchas; en móvil siempre tarjetas) ─── */
+@media (min-width: 641px) {
+  .grid[data-view="list"] { grid-template-columns: 1fr; gap: var(--s-2); }
+  .grid[data-view="list"] .card { flex-direction: row; align-items: center; padding: var(--s-2) calc(var(--control-sm) + var(--s-4)) var(--s-2) var(--s-4); }
+  .grid[data-view="list"] .card__body { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); }
+  .grid[data-view="list"] .card__body h2 { padding-right: 0; }
+  .grid[data-view="list"] .card__body p { margin: 0; }
+  .grid[data-view="list"] .fav-btn { top: 50%; transform: translateY(-50%); }
 }
 
 .hub-foot { padding: var(--s-5) var(--s-6); color: var(--ink-3); font-size: var(--t-xs); }
@@ -119,7 +137,7 @@ html[data-app="hub"] .shell:has(> .ui-rail) { display: block; min-height: 100vh;
 
 /* Sin JavaScript solo quedan las tarjetas (enlaces): se ocultan filtros, buscador y controles que no funcionarían */
 html:not(.js) .ui-rail, html:not(.js) .ui-rail-toggle, html:not(.js) .ui-rail-overlay,
-html:not(.js) .ui-topbar__collapse, html:not(.js) #themeBtn, html:not(.js) .hub-search { display: none; }
+html:not(.js) .ui-topbar__collapse, html:not(.js) #themeBtn, html:not(.js) .hub-tools { display: none; }
 html:not(.js)[data-app="hub"] .shell:has(> .ui-rail) { margin-left: 0; }
 html:not(.js) .ui-topbar { padding-left: var(--s-6); }
 

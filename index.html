@@ -100,16 +100,33 @@
             <p class="subtitle"><span id="heroCount">12</span> herramientas del área de eCommerce.</p>
           </div>
 
-          <div class="hub-search">
+          <div class="hub-tools">
             <div class="ui-field">
-              <label class="ui-field__label" for="searchInput">Buscar herramienta</label>
-              <div class="hub-search__box">
-                <svg class="hub-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" class="ui-input" id="searchInput" placeholder="Nombre o descripción" autocomplete="off" aria-keyshortcuts="/">
-                <span class="hub-search__key" aria-hidden="true">/</span>
+              <label class="ui-field__label" for="sortSelect">Ordenar por</label>
+              <select class="ui-select hub-sort" id="sortSelect">
+                <option value="orig">Orden del hub</option>
+                <option value="name">Nombre (A a Z)</option>
+                <option value="cat">Categoría</option>
+              </select>
+            </div>
+            <div class="ui-field hub-view">
+              <span class="ui-field__label" id="viewLabel">Vista</span>
+              <div class="ui-seg" role="group" aria-labelledby="viewLabel">
+                <button type="button" data-mode="grid" aria-pressed="true">Tarjetas</button>
+                <button type="button" data-mode="list" aria-pressed="false">Lista</button>
               </div>
             </div>
-            <p class="hub-status" id="resultsStatus" role="status" aria-live="polite"></p>
+            <div class="hub-search">
+              <div class="ui-field">
+                <label class="ui-field__label" for="searchInput">Buscar herramienta</label>
+                <div class="hub-search__box">
+                  <svg class="hub-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" class="ui-input" id="searchInput" placeholder="Nombre o descripción" autocomplete="off" aria-keyshortcuts="/">
+                  <span class="hub-search__key" aria-hidden="true">/</span>
+                </div>
+              </div>
+              <p class="hub-status" id="resultsStatus" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
 
@@ -300,6 +317,10 @@
         return Array.isArray(v) ? v.filter(function(x) { return typeof x === 'string'; }) : [];
       } catch (_) { return []; }
     }
+    function read(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+    var CAT_ORDER = ['vtex', 'gestion', 'operacion', 'diseno', 'docs'];
+    var sortMode = ['orig', 'name', 'cat'].indexOf(read('hub_sort')) !== -1 ? read('hub_sort') : 'orig';
+    var viewMode = read('hub_view') === 'list' ? 'list' : 'grid';
     var favs = loadList('hub_favs');
     var recents = loadList('hub_recent');
     var MAX_RECENT = 4;
@@ -331,10 +352,22 @@
         star.setAttribute('aria-label', 'Favorita: ' + name);
         star.title = on ? 'Quitar de favoritas' : 'Marcar como favorita';
       });
-      /* favoritas primero, el resto en su orden original */
-      var order = wraps.filter(function(w, i) { return favs.indexOf(cards[i].dataset.name) !== -1; })
-        .concat(wraps.filter(function(w, i) { return favs.indexOf(cards[i].dataset.name) === -1; }));
-      order.forEach(function(w) { grid.appendChild(w); });
+      renderOrder();
+    }
+    /* Orden elegido; las favoritas siempre van primero */
+    function renderOrder() {
+      var byName = function(a, b) { return a.c.dataset.name.localeCompare(b.c.dataset.name, 'es', { sensitivity: 'base' }); };
+      var cmp = {
+        orig: function(a, b) { return a.i - b.i; },
+        name: byName,
+        cat: function(a, b) { return (CAT_ORDER.indexOf(a.c.dataset.category) - CAT_ORDER.indexOf(b.c.dataset.category)) || byName(a, b); }
+      }[sortMode];
+      wraps.map(function(w, i) { return { w: w, c: cards[i], i: i }; })
+        .sort(function(a, b) {
+          var fa = favs.indexOf(a.c.dataset.name) !== -1 ? 0 : 1, fb = favs.indexOf(b.c.dataset.name) !== -1 ? 0 : 1;
+          return (fa - fb) || cmp(a, b);
+        })
+        .forEach(function(o) { grid.appendChild(o.w); });
     }
     function toggleFav(name) {
       var i = favs.indexOf(name);
@@ -397,6 +430,39 @@
       return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     }
 
+    /* Resalta el texto que coincide (sin tildes ni mayúsculas); el texto original queda en data-orig */
+    function normChar(ch) { return ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function findRanges(text, q) {
+      var norm = '', map = [];
+      for (var i = 0; i < text.length; i++) {
+        var n = normChar(text.charAt(i));
+        for (var k = 0; k < n.length; k++) { norm += n.charAt(k); map.push(i); }
+      }
+      var out = [], from = 0, idx;
+      while (q && (idx = norm.indexOf(q, from)) !== -1) {
+        out.push([map[idx], map[idx + q.length - 1] + 1]);
+        from = idx + q.length;
+      }
+      return out;
+    }
+    function highlight(el, q) {
+      if (el.dataset.orig === undefined) el.dataset.orig = el.textContent;
+      var text = el.dataset.orig;
+      var ranges = q ? findRanges(text, q) : [];
+      if (!ranges.length) { if (el.textContent !== text || el.querySelector('mark')) el.textContent = text; return; }
+      el.textContent = '';
+      var pos = 0;
+      ranges.forEach(function(r) {
+        if (r[0] > pos) el.appendChild(document.createTextNode(text.slice(pos, r[0])));
+        var m = document.createElement('mark');
+        m.className = 'hit';
+        m.textContent = text.slice(r[0], r[1]);
+        el.appendChild(m);
+        pos = r[1];
+      });
+      if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+    }
+
     function applyFilters() {
       var query = normalize(searchInput.value.trim());
       var visible = 0;
@@ -406,9 +472,13 @@
         var okQuery = query === '' || normalize(card.dataset.name + ' ' + card.dataset.desc).includes(query);
         var show = okCat && okQuery;
         card.parentNode.hidden = !show;
-        if (show) { visible++; if (!first) first = card; }
+        if (show) visible++;
         card.removeAttribute('data-next');
+        highlight(card.querySelector('h2'), show ? query : '');
+        highlight(card.querySelector('p'), show ? query : '');
       });
+      /* la primera coincidencia es la primera que se ve, no la primera del HTML */
+      Array.prototype.some.call(grid.children, function(w) { if (!w.hidden) { first = w.querySelector('.card'); return true; } return false; });
       /* Con texto en el buscador, Enter abre la primera coincidencia: se marca cuál es */
       nextCard = query !== '' ? first : null;
       if (nextCard) nextCard.setAttribute('data-next', '');
@@ -456,6 +526,24 @@
     document.getElementById('clearFilters').addEventListener('click', function() {
       searchInput.value = ''; setFilter('all'); writeHash(true); searchInput.focus();
     });
+    var sortSelect = document.getElementById('sortSelect');
+    var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mode]'));
+    function applyView() {
+      grid.setAttribute('data-view', viewMode);
+      viewBtns.forEach(function(b) { b.setAttribute('aria-pressed', String(b.dataset.mode === viewMode)); });
+    }
+    sortSelect.value = sortMode;
+    sortSelect.addEventListener('change', function() {
+      sortMode = sortSelect.value;
+      store('hub_sort', sortMode);
+      renderOrder();
+      applyFilters();
+    });
+    viewBtns.forEach(function(b) {
+      b.addEventListener('click', function() { viewMode = b.dataset.mode; store('hub_view', viewMode); applyView(); });
+    });
+    applyView();
+
     function restoreFromHash() {
       var st = readHash();
       searchInput.value = st.q;
