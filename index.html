@@ -321,6 +321,23 @@
       resultsStatus.textContent = visible === cards.length ? '' : visible + ' de ' + cards.length + ' herramientas';
     }
 
+    /* Estado en la URL (#cat=vtex&q=texto): se puede compartir y funciona Atrás */
+    function readHash() {
+      var p = new URLSearchParams(location.hash.slice(1));
+      var cat = p.get('cat');
+      var valid = navItems.some(function(i) { return i.dataset.filter === cat; });
+      return { cat: valid ? cat : 'all', q: p.get('q') || '' };
+    }
+    function writeHash(push) {
+      var p = new URLSearchParams();
+      if (activeFilter !== 'all') p.set('cat', activeFilter);
+      var q = searchInput.value.trim();
+      if (q) p.set('q', q);
+      var h = p.toString() ? '#' + p.toString() : '';
+      if (h === location.hash || (h === '' && location.hash === '')) return;
+      history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + h);
+    }
+
     function setFilter(k) {
       activeFilter = k;
       navItems.forEach(function(item) {
@@ -331,18 +348,25 @@
     }
 
     navItems.forEach(function(item) {
-      item.addEventListener('click', function() { setFilter(item.dataset.filter); setMobileMenu(false); });
+      item.addEventListener('click', function() { setFilter(item.dataset.filter); writeHash(true); setMobileMenu(false); });
     });
-    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('input', function() { applyFilters(); writeHash(false); });
     document.getElementById('clearFilters').addEventListener('click', function() {
-      searchInput.value = ''; setFilter('all'); searchInput.focus();
+      searchInput.value = ''; setFilter('all'); writeHash(true); searchInput.focus();
     });
+    function restoreFromHash() {
+      var st = readHash();
+      searchInput.value = st.q;
+      setFilter(st.cat);
+    }
+    window.addEventListener('popstate', restoreFromHash);
+    restoreFromHash();
     document.addEventListener('keydown', function(event) {
       var isTyping = /input|textarea|select/i.test(document.activeElement.tagName);
       if (event.key === '/' && !isTyping) { event.preventDefault(); searchInput.focus(); }
       if (event.key === 'Escape') {
         if (sidebar.classList.contains('open')) setMobileMenu(false);
-        else if (document.activeElement === searchInput) { searchInput.value = ''; applyFilters(); searchInput.blur(); }
+        else if (document.activeElement === searchInput) { searchInput.value = ''; applyFilters(); writeHash(false); searchInput.blur(); }
       }
     });
   </script>

@@ -113,14 +113,17 @@ a.ui-nav__item { text-decoration: none; }
 /* ─── Colapso en escritorio y menu en celular ─── */
 @media (min-width: 901px) {
   [data-sidebar="collapsed"] .ui-rail { transform: translateX(calc(-100% - var(--s-4))); }
+  /* cerrado: fuera de la tabulacion y de los lectores; visibility espera a que termine el desplazamiento */
+  [data-sidebar="collapsed"] .ui-rail { visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow); }
 }
 @media (max-width: 900px) {
   .ui-rail-toggle { display: inline-flex; }
   .ui-rail { transform: translateX(calc(-100% - var(--s-4))); box-shadow: var(--float); }
   .ui-rail.open { transform: none; }
+  .ui-rail:not(.open) { visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow); }
   .ui-rail .ui-popover { left: var(--s-3); right: var(--s-3); max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ui-rail { transition: none; }
+  .ui-rail, .ui-rail:not(.open), [data-sidebar="collapsed"] .ui-rail { transition: none; }
   .ui-conn .status-dot.loading { animation: none; }
 }

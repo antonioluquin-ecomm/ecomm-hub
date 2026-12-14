@@ -23,6 +23,9 @@ Abrir la URL. Clic en la tarjeta del proyecto deseado.
 
 ## Cómo validar
 
+- Antes de publicar: `python tools/check-links.py` (verifica que las 12 URLs respondan)
+- Un enlace como `.../ecomm-hub/#cat=vtex&q=bookmark` abre el hub ya filtrado
+
 - Todos los links abren en nueva pestaña
 - Toggle de tema (ícono de luna/sol) funciona y persiste al recargar
 - El layout es responsive en mobile
