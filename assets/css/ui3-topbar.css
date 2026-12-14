@@ -1,0 +1,58 @@
+/* ============================================================
+   UI v3 - barra superior, identica en todas las apps.
+   FUENTE: project-standards/ui3/css/topbar.css. Las apps reciben una copia con
+   sync.py; no se edita en la app. Requiere ui3-tokens.css y core.css.
+
+   Estructura:
+     header.ui-topbar.ui3
+       button.ui-btn.ui-btn--ghost.ui-btn--md.ui-btn--icon.ui-topbar__collapse   contrae el menu (escritorio)
+       nav.ui-crumb > .ui-crumb__app + svg + .ui-crumb__current[aria-current]    app y pagina actual
+       .ui-topbar__actions       acciones y estado de la pagina, a la derecha
+       .ui-topbar__tools         herramientas de la cuenta, a la derecha de todo:
+         .ui-conn                  estado de conexion (punto; el texto es para lectores de pantalla)
+         button.ui-btn--ghost.ui-btn--icon   ajustes y cambio de tema
+         button.ui-usermenu        avatar del usuario; abre el menu (.ui-menu) con datos, contrasena y salir
+   El contenido de la app deja el lugar del menu con margin-left: var(--sidebar-w) (ver rail.css).
+   ============================================================ */
+
+.ui-topbar, .ui-topbar * { box-sizing: border-box; }
+.ui-topbar {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  display: flex; align-items: center; gap: var(--s-3);
+  height: 56px; padding: 0 var(--s-6); flex-shrink: 0;
+  /* con fondo: el contenido pasa por debajo al desplazarse y no debe verse a traves */
+  background: color-mix(in oklab, var(--canvas) 90%, transparent); backdrop-filter: blur(10px); color: var(--ink);
+  font: var(--fw-regular) var(--t-md)/var(--lh-body) var(--font-ui);
+}
+.ui-crumb { display: flex; flex: 1 1 auto; align-items: center; gap: var(--s-2); min-width: 0; font-size: var(--t-sm); color: var(--ink-3); white-space: nowrap; }
+.ui-crumb__current { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: var(--fw-semibold); }
+.ui-crumb svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.ui-topbar__actions { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+.ui-topbar__collapse { display: none; margin-left: calc(var(--s-2) * -1); }
+
+/* ─── Herramientas de la cuenta ─── */
+.ui-topbar__tools { display: flex; align-items: center; gap: var(--s-1); flex: none; margin-left: var(--s-2); }
+.ui-topbar__tools .ui-conn { display: inline-flex; align-items: center; padding: 0 var(--s-2); }
+.ui-topbar__tools .ui-conn .status-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ink-3); box-shadow: none; animation: none; }
+.ui-topbar__tools .ui-conn .status-dot.online { background: var(--ok-fill); }
+.ui-topbar__tools .ui-conn .status-dot.offline { background: var(--bad-fill); }
+.ui-topbar__tools .ui-conn .status-dot.loading { background: var(--warn-fill); animation: ui-blink 1s infinite; }
+.ui-usermenu { display: grid; place-items: center; width: var(--control-md); height: var(--control-md); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.ui-usermenu .ui-avatar { width: 30px; height: 30px; }
+.ui-usermenu:hover, .ui-usermenu.open { box-shadow: 0 0 0 2px var(--line-strong); }
+.ui-usermenu:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
+.ui-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (min-width: 901px) {
+  .ui-topbar__collapse { display: inline-flex; }
+}
+@media (max-width: 900px) {
+  .ui-topbar { padding-left: 64px; padding-right: var(--s-3); }
+}
+@media (max-width: 760px) {
+  .ui-crumb__app, .ui-crumb > svg { display: none; }
+  .ui-topbar__tools .ui-conn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-topbar__tools .ui-conn .status-dot.loading { animation: none; }
+}

@@ -1,0 +1,552 @@
+/* ============================================================
+   UI v3 — tokens 3.1.0
+   GENERADO: no editar a mano. Fuente: project-standards/ui3/ui3.json
+   Regenerar: python project-standards/ui3/tokens.py build, y copiar con python project-standards/ui3/sync.py
+   Alcance: elementos con clase .ui3. La app se elige con data-app
+   en el mismo elemento o en un ancestro; sin data-app, Commerce Hub.
+   ============================================================ */
+
+.ui3 {
+  --font-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  --font-ui: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-lg: 16px;
+  --t-xl: 20px;
+  --t-2xl: 28px;
+  --t-3xl: 40px;
+  --t-hero: clamp(44px, 5vw, 64px);
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-display: 650;
+  --lh-tight: 1.05;
+  --lh-snug: 1.3;
+  --lh-body: 1.5;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 18px;
+  --r-4: 26px;
+  --r-pill: 999px;
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --icon-sm: 16px;
+  --icon-md: 18px;
+  --icon-lg: 20px;
+  --row-h: 48px;
+  --row-h-dense: 40px;
+  --z-sticky: 20;
+  --z-drawer: 40;
+  --z-dropdown: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+  --z-tooltip: 120;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 320ms;
+  --ok: oklch(0.45 0.109 155);
+  --ok-fill: oklch(0.7 0.160 155);
+  --ok-soft: oklch(0.95 0.045 155);
+  --warn: oklch(0.46 0.100 65);
+  --warn-fill: oklch(0.82 0.160 82);
+  --warn-soft: oklch(0.96 0.046 88);
+  --bad: oklch(0.48 0.190 0);
+  --bad-fill: oklch(0.5 0.199 0);
+  --bad-soft: oklch(0.955 0.024 0);
+  --sporting: oklch(0.5 0.150 142);
+  --woker: oklch(0.6 0.190 36);
+  --cat-1: oklch(0.6 0.160 300);
+  --cat-2: oklch(0.64 0.147 60);
+  --cat-3: oklch(0.48 0.080 200);
+  --cat-4: oklch(0.42 0.160 30);
+  --cat-5: oklch(0.64 0.114 180);
+  --cat-6: oklch(0.42 0.160 300);
+  --ring: 0 0 0 1px color-mix(in oklab, var(--ink) 7%, transparent);
+  --float: 0 14px 40px -8px color-mix(in oklab, var(--ink) 28%, transparent), 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent);
+  --scrim: oklch(0.18 0.02 var(--hue) / 0.45);
+  --info: var(--accent-ink);
+  --info-soft: var(--accent-soft);
+  --chart-grid: var(--line);
+  --chart-axis: var(--ink-3);
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+.ui3 { color-scheme: light; }
+
+[data-theme="dark"] .ui3 {
+  --ok: oklch(0.8 0.140 155);
+  --ok-fill: oklch(0.66 0.150 155);
+  --ok-soft: oklch(0.3 0.060 155);
+  --warn: oklch(0.85 0.130 85);
+  --warn-fill: oklch(0.8 0.150 82);
+  --warn-soft: oklch(0.32 0.060 85);
+  --bad: oklch(0.78 0.137 0);
+  --bad-fill: oklch(0.66 0.190 0);
+  --bad-soft: oklch(0.31 0.070 0);
+  --sporting: oklch(0.78 0.160 142);
+  --woker: oklch(0.76 0.145 40);
+  --cat-1: oklch(0.6 0.180 300);
+  --cat-2: oklch(0.76 0.167 60);
+  --cat-3: oklch(0.88 0.100 200);
+  --cat-4: oklch(0.6 0.180 30);
+  --cat-5: oklch(0.68 0.121 180);
+  --cat-6: oklch(0.76 0.142 300);
+  --ring: 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent);
+  --float: 0 18px 44px -10px rgb(0 0 0 / 0.65), 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+  --scrim: oklch(0.08 0.01 var(--hue) / 0.6);
+}
+[data-theme="dark"] .ui3 { color-scheme: dark; }
+
+/* ─── Colores por app (croma recortado al gamut sRGB) ─── */
+.ui3 {
+  --hue: 255;
+  --canvas: oklch(0.955 0.011 255);
+  --surface: oklch(0.995 0.002 255);
+  --surface-2: oklch(0.968 0.008 255);
+  --surface-3: oklch(0.935 0.013 255);
+  --line: oklch(0.905 0.012 255);
+  --line-strong: oklch(0.66 0.016 255);
+  --ink: oklch(0.22 0.025 255);
+  --ink-2: oklch(0.4 0.025 255);
+  --ink-3: oklch(0.48 0.022 255);
+  --accent: oklch(0.5 0.161 255);
+  --accent-hover: oklch(0.45 0.145 255);
+  --accent-ink: oklch(0.38 0.123 255);
+  --accent-soft: oklch(0.945 0.026 255);
+  --accent-mid: oklch(0.86 0.069 255);
+  --on-accent: oklch(0.99 0.004 255);
+}
+[data-theme="dark"] .ui3 {
+  --hue: 255;
+  --canvas: oklch(0.17 0.016 255);
+  --surface: oklch(0.225 0.020 255);
+  --surface-2: oklch(0.26 0.022 255);
+  --surface-3: oklch(0.3 0.024 255);
+  --line: oklch(0.32 0.022 255);
+  --line-strong: oklch(0.52 0.024 255);
+  --ink: oklch(0.96 0.008 255);
+  --ink-2: oklch(0.8 0.014 255);
+  --ink-3: oklch(0.7 0.016 255);
+  --accent: oklch(0.74 0.134 255);
+  --accent-hover: oklch(0.8 0.100 255);
+  --accent-ink: oklch(0.86 0.069 255);
+  --accent-soft: oklch(0.31 0.070 255);
+  --accent-mid: oklch(0.42 0.100 255);
+  --on-accent: oklch(0.18 0.030 255);
+}
+/* Commerce Hub */
+.ui3[data-app="commerce-hub"],
+[data-app="commerce-hub"] .ui3 {
+  --hue: 255;
+  --canvas: oklch(0.955 0.011 255);
+  --surface: oklch(0.995 0.002 255);
+  --surface-2: oklch(0.968 0.008 255);
+  --surface-3: oklch(0.935 0.013 255);
+  --line: oklch(0.905 0.012 255);
+  --line-strong: oklch(0.66 0.016 255);
+  --ink: oklch(0.22 0.025 255);
+  --ink-2: oklch(0.4 0.025 255);
+  --ink-3: oklch(0.48 0.022 255);
+  --accent: oklch(0.5 0.161 255);
+  --accent-hover: oklch(0.45 0.145 255);
+  --accent-ink: oklch(0.38 0.123 255);
+  --accent-soft: oklch(0.945 0.026 255);
+  --accent-mid: oklch(0.86 0.069 255);
+  --on-accent: oklch(0.99 0.004 255);
+}
+[data-theme="dark"] .ui3[data-app="commerce-hub"],
+[data-theme="dark"] [data-app="commerce-hub"] .ui3,
+[data-theme="dark"][data-app="commerce-hub"] .ui3 {
+  --hue: 255;
+  --canvas: oklch(0.17 0.016 255);
+  --surface: oklch(0.225 0.020 255);
+  --surface-2: oklch(0.26 0.022 255);
+  --surface-3: oklch(0.3 0.024 255);
+  --line: oklch(0.32 0.022 255);
+  --line-strong: oklch(0.52 0.024 255);
+  --ink: oklch(0.96 0.008 255);
+  --ink-2: oklch(0.8 0.014 255);
+  --ink-3: oklch(0.7 0.016 255);
+  --accent: oklch(0.74 0.134 255);
+  --accent-hover: oklch(0.8 0.100 255);
+  --accent-ink: oklch(0.86 0.069 255);
+  --accent-soft: oklch(0.31 0.070 255);
+  --accent-mid: oklch(0.42 0.100 255);
+  --on-accent: oklch(0.18 0.030 255);
+}
+/* VTEX Control Center */
+.ui3[data-app="vtex-cc"],
+[data-app="vtex-cc"] .ui3 {
+  --hue: 293;
+  --canvas: oklch(0.955 0.011 293);
+  --surface: oklch(0.995 0.003 293);
+  --surface-2: oklch(0.968 0.008 293);
+  --surface-3: oklch(0.935 0.013 293);
+  --line: oklch(0.905 0.012 293);
+  --line-strong: oklch(0.66 0.016 293);
+  --ink: oklch(0.22 0.025 293);
+  --ink-2: oklch(0.4 0.025 293);
+  --ink-3: oklch(0.48 0.022 293);
+  --accent: oklch(0.5 0.200 293);
+  --accent-hover: oklch(0.45 0.200 293);
+  --accent-ink: oklch(0.38 0.150 293);
+  --accent-soft: oklch(0.945 0.028 293);
+  --accent-mid: oklch(0.86 0.074 293);
+  --on-accent: oklch(0.99 0.004 293);
+}
+[data-theme="dark"] .ui3[data-app="vtex-cc"],
+[data-theme="dark"] [data-app="vtex-cc"] .ui3,
+[data-theme="dark"][data-app="vtex-cc"] .ui3 {
+  --hue: 293;
+  --canvas: oklch(0.17 0.016 293);
+  --surface: oklch(0.225 0.020 293);
+  --surface-2: oklch(0.26 0.022 293);
+  --surface-3: oklch(0.3 0.024 293);
+  --line: oklch(0.32 0.022 293);
+  --line-strong: oklch(0.52 0.024 293);
+  --ink: oklch(0.96 0.008 293);
+  --ink-2: oklch(0.8 0.014 293);
+  --ink-3: oklch(0.7 0.016 293);
+  --accent: oklch(0.74 0.145 293);
+  --accent-hover: oklch(0.8 0.109 293);
+  --accent-ink: oklch(0.86 0.074 293);
+  --accent-soft: oklch(0.31 0.070 293);
+  --accent-mid: oklch(0.42 0.100 293);
+  --on-accent: oklch(0.18 0.030 293);
+}
+/* Marketplace Portal */
+.ui3[data-app="marketplace"],
+[data-app="marketplace"] .ui3 {
+  --hue: 145;
+  --canvas: oklch(0.955 0.011 145);
+  --surface: oklch(0.995 0.003 145);
+  --surface-2: oklch(0.968 0.008 145);
+  --surface-3: oklch(0.935 0.013 145);
+  --line: oklch(0.905 0.012 145);
+  --line-strong: oklch(0.66 0.016 145);
+  --ink: oklch(0.22 0.025 145);
+  --ink-2: oklch(0.4 0.025 145);
+  --ink-3: oklch(0.48 0.022 145);
+  --accent: oklch(0.5 0.154 145);
+  --accent-hover: oklch(0.45 0.139 145);
+  --accent-ink: oklch(0.38 0.117 145);
+  --accent-soft: oklch(0.945 0.040 145);
+  --accent-mid: oklch(0.86 0.090 145);
+  --on-accent: oklch(0.99 0.004 145);
+}
+[data-theme="dark"] .ui3[data-app="marketplace"],
+[data-theme="dark"] [data-app="marketplace"] .ui3,
+[data-theme="dark"][data-app="marketplace"] .ui3 {
+  --hue: 145;
+  --canvas: oklch(0.17 0.016 145);
+  --surface: oklch(0.225 0.020 145);
+  --surface-2: oklch(0.26 0.022 145);
+  --surface-3: oklch(0.3 0.024 145);
+  --line: oklch(0.32 0.022 145);
+  --line-strong: oklch(0.52 0.024 145);
+  --ink: oklch(0.96 0.008 145);
+  --ink-2: oklch(0.8 0.014 145);
+  --ink-3: oklch(0.7 0.016 145);
+  --accent: oklch(0.74 0.150 145);
+  --accent-hover: oklch(0.8 0.140 145);
+  --accent-ink: oklch(0.86 0.100 145);
+  --accent-soft: oklch(0.31 0.070 145);
+  --accent-mid: oklch(0.42 0.100 145);
+  --on-accent: oklch(0.18 0.030 145);
+}
+/* Agentes Ecomm */
+.ui3[data-app="agentes"],
+[data-app="agentes"] .ui3 {
+  --hue: 190;
+  --canvas: oklch(0.955 0.011 190);
+  --surface: oklch(0.995 0.003 190);
+  --surface-2: oklch(0.968 0.008 190);
+  --surface-3: oklch(0.935 0.013 190);
+  --line: oklch(0.905 0.012 190);
+  --line-strong: oklch(0.66 0.016 190);
+  --ink: oklch(0.22 0.025 190);
+  --ink-2: oklch(0.4 0.025 190);
+  --ink-3: oklch(0.48 0.022 190);
+  --accent: oklch(0.5 0.085 190);
+  --accent-hover: oklch(0.45 0.076 190);
+  --accent-ink: oklch(0.38 0.064 190);
+  --accent-soft: oklch(0.945 0.040 190);
+  --accent-mid: oklch(0.86 0.090 190);
+  --on-accent: oklch(0.99 0.004 190);
+}
+[data-theme="dark"] .ui3[data-app="agentes"],
+[data-theme="dark"] [data-app="agentes"] .ui3,
+[data-theme="dark"][data-app="agentes"] .ui3 {
+  --hue: 190;
+  --canvas: oklch(0.17 0.016 190);
+  --surface: oklch(0.225 0.020 190);
+  --surface-2: oklch(0.26 0.022 190);
+  --surface-3: oklch(0.3 0.024 190);
+  --line: oklch(0.32 0.022 190);
+  --line-strong: oklch(0.52 0.024 190);
+  --ink: oklch(0.96 0.008 190);
+  --ink-2: oklch(0.8 0.014 190);
+  --ink-3: oklch(0.7 0.016 190);
+  --accent: oklch(0.74 0.125 190);
+  --accent-hover: oklch(0.8 0.135 190);
+  --accent-ink: oklch(0.86 0.100 190);
+  --accent-soft: oklch(0.31 0.052 190);
+  --accent-mid: oklch(0.42 0.071 190);
+  --on-accent: oklch(0.18 0.030 190);
+}
+/* Ventas Personalizadas */
+.ui3[data-app="ventas"],
+[data-app="ventas"] .ui3 {
+  --hue: 350;
+  --canvas: oklch(0.955 0.011 350);
+  --surface: oklch(0.995 0.003 350);
+  --surface-2: oklch(0.968 0.008 350);
+  --surface-3: oklch(0.935 0.013 350);
+  --line: oklch(0.905 0.012 350);
+  --line-strong: oklch(0.66 0.016 350);
+  --ink: oklch(0.22 0.025 350);
+  --ink-2: oklch(0.4 0.025 350);
+  --ink-3: oklch(0.48 0.022 350);
+  --accent: oklch(0.5 0.200 350);
+  --accent-hover: oklch(0.45 0.184 350);
+  --accent-ink: oklch(0.38 0.150 350);
+  --accent-soft: oklch(0.945 0.032 350);
+  --accent-mid: oklch(0.86 0.088 350);
+  --on-accent: oklch(0.99 0.004 350);
+}
+[data-theme="dark"] .ui3[data-app="ventas"],
+[data-theme="dark"] [data-app="ventas"] .ui3,
+[data-theme="dark"][data-app="ventas"] .ui3 {
+  --hue: 350;
+  --canvas: oklch(0.17 0.016 350);
+  --surface: oklch(0.225 0.020 350);
+  --surface-2: oklch(0.26 0.022 350);
+  --surface-3: oklch(0.3 0.024 350);
+  --line: oklch(0.32 0.022 350);
+  --line-strong: oklch(0.52 0.024 350);
+  --ink: oklch(0.96 0.008 350);
+  --ink-2: oklch(0.8 0.014 350);
+  --ink-3: oklch(0.7 0.016 350);
+  --accent: oklch(0.74 0.150 350);
+  --accent-hover: oklch(0.8 0.134 350);
+  --accent-ink: oklch(0.86 0.088 350);
+  --accent-soft: oklch(0.31 0.070 350);
+  --accent-mid: oklch(0.42 0.100 350);
+  --on-accent: oklch(0.18 0.030 350);
+}
+/* Productos Web */
+.ui3[data-app="productos"],
+[data-app="productos"] .ui3 {
+  --hue: 220;
+  --canvas: oklch(0.955 0.011 220);
+  --surface: oklch(0.995 0.003 220);
+  --surface-2: oklch(0.968 0.008 220);
+  --surface-3: oklch(0.935 0.013 220);
+  --line: oklch(0.905 0.012 220);
+  --line-strong: oklch(0.66 0.016 220);
+  --ink: oklch(0.22 0.025 220);
+  --ink-2: oklch(0.4 0.025 220);
+  --ink-3: oklch(0.48 0.022 220);
+  --accent: oklch(0.5 0.089 220);
+  --accent-hover: oklch(0.45 0.080 220);
+  --accent-ink: oklch(0.38 0.068 220);
+  --accent-soft: oklch(0.945 0.038 220);
+  --accent-mid: oklch(0.86 0.090 220);
+  --on-accent: oklch(0.99 0.004 220);
+}
+[data-theme="dark"] .ui3[data-app="productos"],
+[data-theme="dark"] [data-app="productos"] .ui3,
+[data-theme="dark"][data-app="productos"] .ui3 {
+  --hue: 220;
+  --canvas: oklch(0.17 0.016 220);
+  --surface: oklch(0.225 0.020 220);
+  --surface-2: oklch(0.26 0.022 220);
+  --surface-3: oklch(0.3 0.024 220);
+  --line: oklch(0.32 0.022 220);
+  --line-strong: oklch(0.52 0.024 220);
+  --ink: oklch(0.96 0.008 220);
+  --ink-2: oklch(0.8 0.014 220);
+  --ink-3: oklch(0.7 0.016 220);
+  --accent: oklch(0.74 0.132 220);
+  --accent-hover: oklch(0.8 0.140 220);
+  --accent-ink: oklch(0.86 0.099 220);
+  --accent-soft: oklch(0.31 0.055 220);
+  --accent-mid: oklch(0.42 0.075 220);
+  --on-accent: oklch(0.18 0.030 220);
+}
+/* Project Control Center */
+.ui3[data-app="pcc"],
+[data-app="pcc"] .ui3 {
+  --hue: 320;
+  --canvas: oklch(0.955 0.011 320);
+  --surface: oklch(0.995 0.003 320);
+  --surface-2: oklch(0.968 0.008 320);
+  --surface-3: oklch(0.935 0.013 320);
+  --line: oklch(0.905 0.012 320);
+  --line-strong: oklch(0.66 0.016 320);
+  --ink: oklch(0.22 0.025 320);
+  --ink-2: oklch(0.4 0.025 320);
+  --ink-3: oklch(0.48 0.022 320);
+  --accent: oklch(0.5 0.200 320);
+  --accent-hover: oklch(0.45 0.200 320);
+  --accent-ink: oklch(0.38 0.150 320);
+  --accent-soft: oklch(0.945 0.040 320);
+  --accent-mid: oklch(0.86 0.090 320);
+  --on-accent: oklch(0.99 0.004 320);
+}
+[data-theme="dark"] .ui3[data-app="pcc"],
+[data-theme="dark"] [data-app="pcc"] .ui3,
+[data-theme="dark"][data-app="pcc"] .ui3 {
+  --hue: 320;
+  --canvas: oklch(0.17 0.016 320);
+  --surface: oklch(0.225 0.020 320);
+  --surface-2: oklch(0.26 0.022 320);
+  --surface-3: oklch(0.3 0.024 320);
+  --line: oklch(0.32 0.022 320);
+  --line-strong: oklch(0.52 0.024 320);
+  --ink: oklch(0.96 0.008 320);
+  --ink-2: oklch(0.8 0.014 320);
+  --ink-3: oklch(0.7 0.016 320);
+  --accent: oklch(0.74 0.150 320);
+  --accent-hover: oklch(0.8 0.140 320);
+  --accent-ink: oklch(0.86 0.100 320);
+  --accent-soft: oklch(0.31 0.070 320);
+  --accent-mid: oklch(0.42 0.100 320);
+  --on-accent: oklch(0.18 0.030 320);
+}
+/* Control de Gastos */
+.ui3[data-app="gastos"],
+[data-app="gastos"] .ui3 {
+  --hue: 170;
+  --canvas: oklch(0.955 0.011 170);
+  --surface: oklch(0.995 0.003 170);
+  --surface-2: oklch(0.968 0.008 170);
+  --surface-3: oklch(0.935 0.013 170);
+  --line: oklch(0.905 0.012 170);
+  --line-strong: oklch(0.66 0.016 170);
+  --ink: oklch(0.22 0.025 170);
+  --ink-2: oklch(0.4 0.025 170);
+  --ink-3: oklch(0.48 0.022 170);
+  --accent: oklch(0.5 0.097 170);
+  --accent-hover: oklch(0.45 0.087 170);
+  --accent-ink: oklch(0.38 0.074 170);
+  --accent-soft: oklch(0.945 0.040 170);
+  --accent-mid: oklch(0.86 0.090 170);
+  --on-accent: oklch(0.99 0.004 170);
+}
+[data-theme="dark"] .ui3[data-app="gastos"],
+[data-theme="dark"] [data-app="gastos"] .ui3,
+[data-theme="dark"][data-app="gastos"] .ui3 {
+  --hue: 170;
+  --canvas: oklch(0.17 0.016 170);
+  --surface: oklch(0.225 0.020 170);
+  --surface-2: oklch(0.26 0.022 170);
+  --surface-3: oklch(0.3 0.024 170);
+  --line: oklch(0.32 0.022 170);
+  --line-strong: oklch(0.52 0.024 170);
+  --ink: oklch(0.96 0.008 170);
+  --ink-2: oklch(0.8 0.014 170);
+  --ink-3: oklch(0.7 0.016 170);
+  --accent: oklch(0.74 0.144 170);
+  --accent-hover: oklch(0.8 0.140 170);
+  --accent-ink: oklch(0.86 0.100 170);
+  --accent-soft: oklch(0.31 0.060 170);
+  --accent-mid: oklch(0.42 0.081 170);
+  --on-accent: oklch(0.18 0.030 170);
+}
+/* eCommerce Hub */
+.ui3[data-app="hub"],
+[data-app="hub"] .ui3 {
+  --hue: 110;
+  --canvas: oklch(0.955 0.011 110);
+  --surface: oklch(0.995 0.003 110);
+  --surface-2: oklch(0.968 0.008 110);
+  --surface-3: oklch(0.935 0.013 110);
+  --line: oklch(0.905 0.012 110);
+  --line-strong: oklch(0.66 0.016 110);
+  --ink: oklch(0.22 0.025 110);
+  --ink-2: oklch(0.4 0.025 110);
+  --ink-3: oklch(0.48 0.022 110);
+  --accent: oklch(0.5 0.107 110);
+  --accent-hover: oklch(0.45 0.096 110);
+  --accent-ink: oklch(0.38 0.081 110);
+  --accent-soft: oklch(0.945 0.040 110);
+  --accent-mid: oklch(0.86 0.090 110);
+  --on-accent: oklch(0.99 0.004 110);
+}
+[data-theme="dark"] .ui3[data-app="hub"],
+[data-theme="dark"] [data-app="hub"] .ui3,
+[data-theme="dark"][data-app="hub"] .ui3 {
+  --hue: 110;
+  --canvas: oklch(0.17 0.016 110);
+  --surface: oklch(0.225 0.020 110);
+  --surface-2: oklch(0.26 0.022 110);
+  --surface-3: oklch(0.3 0.024 110);
+  --line: oklch(0.32 0.022 110);
+  --line-strong: oklch(0.52 0.024 110);
+  --ink: oklch(0.96 0.008 110);
+  --ink-2: oklch(0.8 0.014 110);
+  --ink-3: oklch(0.7 0.016 110);
+  --accent: oklch(0.74 0.150 110);
+  --accent-hover: oklch(0.8 0.140 110);
+  --accent-ink: oklch(0.86 0.100 110);
+  --accent-soft: oklch(0.31 0.066 110);
+  --accent-mid: oklch(0.42 0.090 110);
+  --on-accent: oklch(0.18 0.030 110);
+}
+/* ─── Compatibilidad: nombres viejos de main.css apuntan a los v3 dentro de .ui3.
+   Se eliminan cuando toda la app use los nombres nuevos. ─── */
+.ui3 {
+  --font: var(--font-ui);
+  --mono: var(--font-mono);
+  --bg: var(--canvas);
+  --s1: var(--surface);
+  --s2: var(--surface-2);
+  --s3: var(--surface-3);
+  --card: var(--surface);
+  --border: var(--line);
+  --border2: var(--line-strong);
+  --text: var(--ink);
+  --text2: var(--ink-2);
+  --text3: var(--ink-3);
+  --muted: var(--ink-2);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-soft: var(--accent-soft);
+  --primary-mid: var(--accent-mid);
+  --blue: var(--cat-3);
+  --purple: var(--cat-1);
+  --pink: var(--cat-6);
+  --orange: var(--cat-2);
+  --yellow: var(--warn-fill);
+  --teal: var(--cat-5);
+  --blue-dim: color-mix(in oklab, var(--cat-3) 14%, transparent);
+  --purple-dim: color-mix(in oklab, var(--cat-1) 14%, transparent);
+  --pink-dim: color-mix(in oklab, var(--cat-6) 14%, transparent);
+  --orange-dim: color-mix(in oklab, var(--cat-2) 14%, transparent);
+  --yellow-dim: color-mix(in oklab, var(--warn-fill) 18%, transparent);
+  --teal-dim: color-mix(in oklab, var(--cat-5) 14%, transparent);
+  --danger: var(--bad);
+  --danger-bg: var(--bad-soft);
+  --success: var(--ok);
+  --success-bg: var(--ok-soft);
+  --warning: var(--warn);
+  --warning-bg: var(--warn-soft);
+  --tienda-sporting: var(--sporting);
+  --tienda-woker: var(--woker);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui3 { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}

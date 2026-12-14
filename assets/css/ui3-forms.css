@@ -1,0 +1,59 @@
+/* ============================================================
+   UI v3 - campos de formulario y avisos, identicos en todas las apps.
+   FUENTE: project-standards/ui3/css/forms.css. Las apps reciben una copia con
+   sync.py; no se edita en la app. Requiere ui3-tokens.css y core.css, y un
+   ancestro .ui3.
+
+   Campo: .ui-field > label.ui-field__label + .ui-input | .ui-select | .ui-textarea
+          (+ .ui-field__hint / .ui-field__error). Siempre con etiqueta visible.
+   Aviso: .ui-notice [--ok | --warn | --bad | --info], con .ui-notice__title y __sub.
+   ============================================================ */
+
+/* ─── Campos ─── */
+.ui-field { display: grid; gap: var(--s-1); min-width: 0; }
+.ui-field__label { font: var(--fw-semibold) var(--t-xs)/var(--lh-snug) var(--font-ui); color: var(--ink-2); }
+.ui-field__hint { font-size: var(--t-xs); color: var(--ink-3); }
+.ui-field__error { font-size: var(--t-xs); font-weight: var(--fw-medium); color: var(--bad); }
+.ui-input, .ui-select, .ui-textarea {
+  box-sizing: border-box; width: 100%; height: var(--control-lg); padding: 0 var(--s-3);
+  /* Borde transparente: en alto contraste es lo que dibuja el límite del campo */
+  border: 1px solid transparent; border-radius: var(--r-2);
+  background-color: var(--surface); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: var(--fw-regular) var(--t-sm)/var(--lh-snug) var(--font-ui);
+  transition: box-shadow var(--dur) var(--ease);
+}
+.ui-textarea { height: auto; min-height: 88px; padding: var(--s-3); resize: vertical; }
+.ui-input::placeholder, .ui-textarea::placeholder { color: var(--ink-3); }
+.ui-input:hover, .ui-select:hover, .ui-textarea:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+.ui-input:focus, .ui-select:focus, .ui-textarea:focus { outline: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+.ui-field--error :is(.ui-input, .ui-select, .ui-textarea),
+:is(.ui-input, .ui-select, .ui-textarea)[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad-fill); }
+/* Chevron con gradientes: toma el color del token, sin imágenes */
+.ui-select {
+  appearance: none; padding-right: calc(var(--s-3) * 3); cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+    linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.ui-select--pill { width: auto; min-width: 160px; border-radius: var(--r-pill); padding-left: var(--s-4); }
+
+/* ─── Aviso ─── */
+.ui-notice {
+  display: flex; align-items: flex-start; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4); border-radius: var(--r-2);
+  background: var(--surface-3); color: var(--ink-2);
+  font: var(--fw-regular) var(--t-sm)/var(--lh-body) var(--font-ui);
+}
+.ui-notice[hidden] { display: none; }
+.ui-notice > svg { width: var(--icon-md); height: var(--icon-md); flex: none; margin-top: 1px; }
+.ui-notice--split { align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.ui-notice__title { display: block; font-weight: var(--fw-semibold); }
+.ui-notice__sub { display: block; font-size: var(--t-xs); }
+.ui-notice__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ui-notice--warn { background: var(--warn-soft); color: var(--warn); }
+.ui-notice--bad  { background: var(--bad-soft);  color: var(--bad); }
+.ui-notice--info { background: var(--info-soft); color: var(--info); }
+.ui-notice--ok   { background: var(--ok-soft);   color: var(--ok); }

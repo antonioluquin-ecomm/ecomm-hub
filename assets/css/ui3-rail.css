@@ -1,0 +1,126 @@
+/* ============================================================
+   UI v3 - rail: el menu lateral flotante, identico en todas las apps.
+   FUENTE: project-standards/ui3/css/rail.css. Las apps reciben una copia con
+   sync.py; no se edita en la app. Requiere ui3-tokens.css y core.css.
+
+   Estructura (ver docs de ui3/README.md):
+     nav.ui-rail.ui3
+       a.ui-rail__hub           vuelta al Hub del ecosistema
+       .ui-brand                marca de la app (.ui-brand__mark, __name, __meta)
+       .ui-rail__scroll
+         .ui-nav > .ui-nav__group + (a|button).ui-nav__item[aria-current="page"]
+       .ui-rail__foot            estado, Configuracion y chip de usuario
+     button.ui-rail-toggle       abre el menu en celular
+     .ui-rail-overlay            fondo del menu abierto en celular
+   El menu se contrae en escritorio con el boton de la barra superior (topbar.css).
+   La app reserva el ancho con margin-left: var(--sidebar-w) en su contenido.
+   ============================================================ */
+
+/* Ancho que ocupa el rail (240px) más sus márgenes; main.css lo usa como margen del contenido */
+:root { --sidebar-w: 264px; }
+
+/* ─── Rail: navegación flotante ─── */
+.ui-rail, .ui-rail *, .ui-rail-toggle { box-sizing: border-box; }
+.ui-rail {
+  position: fixed; top: var(--s-3); left: var(--s-3); bottom: var(--s-3);
+  z-index: var(--z-dropdown);
+  width: calc(var(--sidebar-w) - var(--s-3) * 2);
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: var(--s-3);
+  overflow: hidden;
+  border-radius: var(--r-4);
+  background: var(--surface); color: var(--ink); box-shadow: var(--ring);
+  font: var(--fw-regular) var(--t-md)/var(--lh-body) var(--font-ui);
+  transition: transform var(--dur-slow) var(--ease);
+}
+.ui-rail__hub {
+  display: flex; align-items: center; gap: var(--s-2); align-self: flex-start;
+  height: var(--control-sm); padding: 0 var(--s-3); border-radius: var(--r-pill);
+  color: var(--ink-3); text-decoration: none; font: var(--fw-medium) var(--t-xs)/1 var(--font-ui);
+  transition: background var(--dur), color var(--dur);
+}
+.ui-rail__hub:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.ui-rail__hub svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+
+.ui-brand { position: relative; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2); }
+.ui-brand__mark {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border-radius: var(--r-2); background: var(--accent); color: var(--on-accent);
+}
+.ui-brand__mark svg { width: 22px; height: 22px; }
+.ui-brand__name { font: var(--fw-semibold) var(--t-md)/var(--lh-snug) var(--font-ui); }
+.ui-brand__meta {
+  display: inline-flex; align-items: center; padding: 0; border: 0; background: none;
+  color: var(--ink-3); font: var(--fw-regular) var(--t-xs)/var(--lh-snug) var(--font-ui); cursor: pointer;
+}
+.ui-brand__meta:hover { color: var(--ink); }
+.ui-rail .ui-popover { position: fixed; top: 76px; left: calc(var(--sidebar-w) + var(--s-1)); }
+
+.ui-nav { display: flex; flex-direction: column; gap: 2px; }
+.ui-nav__group { margin: var(--s-3) var(--s-3) var(--s-1); font: var(--fw-semibold) var(--t-xs)/var(--lh-snug) var(--font-ui); color: var(--ink-3); }
+.ui-nav__item {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%;
+  height: var(--control-md); padding: 0 var(--s-3);
+  border: 0; border-radius: var(--r-2); background: none; color: var(--ink-2);
+  font: var(--fw-medium) var(--t-md)/1 var(--font-ui); text-align: left; white-space: nowrap; cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.ui-nav__item:hover { background: var(--surface-2); color: var(--ink); }
+.ui-nav__item[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: var(--fw-semibold); }
+.ui-nav__item:disabled { opacity: .45; cursor: not-allowed; background: none; color: var(--ink-2); }
+.ui-nav__item .ui-icon { width: var(--icon-md); height: var(--icon-md); flex: none; stroke-width: 1.7; }
+.ui-nav__badge {
+  margin-left: auto; min-width: 22px; padding: 1px var(--s-2); border-radius: var(--r-pill);
+  background: var(--surface-3); color: var(--ink-2); text-align: center;
+  font: var(--fw-medium) var(--t-xs)/var(--lh-body) var(--font-ui); font-variant-numeric: tabular-nums;
+}
+.ui-nav__item[aria-current="page"] .ui-nav__badge { background: var(--surface); color: var(--accent-ink); }
+
+.ui-rail__scroll { flex: 1; min-height: 0; overflow-y: auto; margin: 0 calc(var(--s-1) * -1); padding: 0 var(--s-1); scrollbar-width: thin; }
+.ui-rail__scroll > .ui-nav + .ui-nav { margin-top: var(--s-1); }
+.ui-rail__foot { display: grid; gap: var(--s-1); padding-top: var(--s-2); border-top: 1px solid var(--line); }
+/* api.js cambia estas clases (online, offline, loading) y el texto del estado de conexión */
+.ui-conn { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); color: var(--ink-3); font-size: var(--t-xs); }
+.ui-conn .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; box-shadow: none; animation: none; }
+.ui-conn .status-dot.online { background: var(--ok-fill); }
+.ui-conn .status-dot.offline { background: var(--bad-fill); }
+.ui-conn .status-dot.loading { background: var(--warn-fill); animation: ui-blink 1s infinite; }
+@keyframes ui-blink { 50% { opacity: .35; } }
+
+/* Chip de usuario: lo arma auth.js */
+.ui-userchip {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%; padding: var(--s-2);
+  border: 0; border-radius: var(--r-2); background: none; color: var(--ink); text-align: left; cursor: pointer;
+  transition: background var(--dur);
+}
+.ui-userchip:hover, .ui-userchip.open { background: var(--surface-2); }
+.ui-userchip__text { display: grid; min-width: 0; }
+.ui-userchip__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fw-semibold) var(--t-sm)/var(--lh-snug) var(--font-ui); }
+.ui-userchip__role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-xs); color: var(--ink-3); }
+
+/* Los items pueden ser enlaces (paginas) o botones (vistas de una SPA) */
+a.ui-nav__item { text-decoration: none; }
+.ui-nav__item { position: relative; } /* contiene al texto solo para lectores de pantalla (.sr-only) */
+.ui-nav__item .ui-nav__ext { margin-left: auto; width: var(--icon-sm); height: var(--icon-sm); flex: none; opacity: .6; }
+.ui-nav__item:focus-visible, .ui-rail__hub:focus-visible, .ui-userchip:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
+.ui-brand > div:not(.ui-brand__mark) { min-width: 0; }
+
+/* ─── Botón y fondo del menú en móvil ─── */
+.ui-rail-toggle { display: none; position: fixed; top: var(--s-3); left: var(--s-3); z-index: var(--z-modal); }
+.ui-rail-overlay { display: none; position: fixed; inset: 0; z-index: calc(var(--z-dropdown) - 5); background: var(--scrim); }
+.ui-rail-overlay.visible { display: block; }
+
+/* ─── Colapso en escritorio y menu en celular ─── */
+@media (min-width: 901px) {
+  [data-sidebar="collapsed"] .ui-rail { transform: translateX(calc(-100% - var(--s-4))); }
+}
+@media (max-width: 900px) {
+  .ui-rail-toggle { display: inline-flex; }
+  .ui-rail { transform: translateX(calc(-100% - var(--s-4))); box-shadow: var(--float); }
+  .ui-rail.open { transform: none; }
+  .ui-rail .ui-popover { left: var(--s-3); right: var(--s-3); max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-rail { transition: none; }
+  .ui-conn .status-dot.loading { animation: none; }
+}

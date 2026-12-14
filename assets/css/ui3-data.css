@@ -1,0 +1,107 @@
+/* ============================================================
+   UI v3 - datos y estructura, identicos en todas las apps.
+   FUENTE: project-standards/ui3/css/data.css. Las apps reciben una copia con
+   sync.py; no se edita en la app. Requiere ui3-tokens.css y core.css, y un
+   ancestro .ui3.
+
+   Pila, seccion y acciones; control segmentado (filtros y pestanas); panel con
+   barra de herramientas; tabla (ordenable, con filas que abren detalle) y sus
+   celdas y acciones de fila; estado vacio; casilla; ventana modal.
+   ============================================================ */
+
+/* ─── Estructura: pila, sección y barra de acciones ─── */
+.ui-stack { display: grid; gap: var(--s-3); min-width: 0; }
+.ui-section { margin: 0; min-width: 0; }
+.ui-section__title { margin: 0 0 var(--s-3); font: var(--fw-semibold) var(--t-sm)/var(--lh-snug) var(--font-ui); color: var(--ink-2); }
+.ui-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-2); }
+
+/* ─── Control segmentado ───
+   Botones hijos con aria-pressed (filtros) o aria-selected (tabs). */
+.ui-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--surface-3); }
+.ui-seg > button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: calc(var(--control-lg) - 6px); padding: 0 var(--s-4);
+  border: 1px solid transparent; border-radius: var(--r-pill);
+  background: transparent; color: var(--ink-2);
+  font: var(--fw-medium) var(--t-sm)/1 var(--font-ui); cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.ui-seg > button:hover { color: var(--ink); }
+.ui-seg > button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--surface); color: var(--ink); font-weight: var(--fw-semibold); box-shadow: var(--ring);
+}
+.ui-seg--sm > button { height: calc(var(--control-sm) - 6px); padding: 0 var(--s-3); font-size: var(--t-xs); }
+
+.ui-panel { min-width: 0; border-radius: var(--r-3); background: var(--surface); box-shadow: var(--ring); overflow: hidden; }
+.ui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.ui-toolbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+
+/* ─── Tabla ─── */
+.ui-table-wrap { overflow-x: auto; min-width: 0; }
+.ui-table { width: 100%; border-collapse: collapse; font: var(--fw-regular) var(--t-sm)/var(--lh-snug) var(--font-ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ui-table thead th {
+  position: sticky; top: 0; z-index: 1; height: var(--control-lg); padding: 0 var(--s-4);
+  background: var(--surface-2); color: var(--ink-2);
+  font-size: var(--t-xs); font-weight: var(--fw-semibold); text-align: left; white-space: nowrap;
+}
+.ui-table tbody :is(td, th) { height: var(--row-h); padding: 0 var(--s-4); border-top: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+.ui-table tbody th { font-weight: var(--fw-semibold); }
+.ui-table :is(th, td):first-child { padding-left: var(--s-5); }
+.ui-table :is(th, td):last-child { padding-right: var(--s-5); }
+.ui-table :is(th, td).is-num { text-align: right; }
+.ui-table tbody tr { transition: background var(--dur); }
+.ui-table tbody tr:hover { background: var(--surface-2); }
+.ui-table--dense { --row-h: var(--row-h-dense); }
+.ui-sort { display: inline-flex; align-items: center; gap: 4px; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ui-sort:hover { color: var(--ink); }
+th[aria-sort] .ui-sort { color: var(--accent-ink); }
+th[aria-sort="ascending"] .ui-sort::after { content: '↑'; }
+th[aria-sort="descending"] .ui-sort::after { content: '↓'; }
+.ui-table__foot { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-5); border-top: 1px solid var(--line); font-size: var(--t-xs); color: var(--ink-3); }
+
+.ui-table--rows tbody tr { cursor: pointer; }
+.ui-table tbody tr.is-selected :is(td, th) { background: var(--accent-soft); }
+.ui-table tbody tr.is-cancelled :is(td, th) { opacity: .45; }
+.ui-table td.is-muted { color: var(--ink-2); }
+.ui-table td.ui-table__main { min-width: 220px; }
+.ui-table td.is-wrap { white-space: normal; }
+.ui-table--rows :is(thead th, tbody td) { padding-inline: var(--s-3); }
+.ui-table--rows .ui-table__check { padding-inline: var(--s-3); }
+.ui-table .ui-table__check { width: 44px; text-align: center; padding-inline: var(--s-3); }
+
+.ui-cell { display: grid; min-width: 0; max-width: 42ch; }
+.ui-cell__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }
+.ui-cell__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-xs); color: var(--ink-3); }
+.ui-cell__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+.ui-linkbtn { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-linkbtn:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.ui-rowact { display: flex; justify-content: flex-end; opacity: 0; transition: opacity var(--dur); }
+.ui-table tbody tr:hover .ui-rowact, .ui-table tbody tr:focus-within .ui-rowact { opacity: 1; }
+
+.ui-check { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+.ui-empty { padding: var(--s-8) var(--s-5); text-align: center; color: var(--ink-2); font-size: var(--t-sm); }
+.ui-empty__title { display: block; margin-bottom: var(--s-1); font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); color: var(--ink); }
+.ui-empty__actions { margin-top: var(--s-4); }
+
+/* ─── Acciones de fila siempre visibles (por defecto aparecen al pasar el cursor) ─── */
+.ui-rowact--always { opacity: 1; }
+
+/* ─── Ventana modal: formularios cortos y confirmaciones ───
+   .ui-modal es el fondo; se muestra quitando [hidden]. Dentro, .ui-modal__box. */
+.ui-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: var(--s-4); background: color-mix(in oklab, var(--ink) 45%, transparent); }
+.ui-modal[hidden] { display: none; }
+.ui-modal__box { width: 100%; max-width: 440px; max-height: calc(100vh - var(--s-8)); overflow-y: auto; display: grid; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-3); background: var(--surface); color: var(--ink); box-shadow: var(--float); font: var(--fw-regular) var(--t-md)/var(--lh-body) var(--font-ui); }
+.ui-modal__title { margin: 0; font: var(--fw-semibold) var(--t-lg)/var(--lh-snug) var(--font-ui); }
+.ui-modal__actions { display: flex; justify-content: flex-end; gap: var(--s-2); }
+.ui-formrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s-3); }
+
+/* ─── Foco de las piezas de este archivo ─── */
+:is(.ui-seg > button, .ui-sort, .ui-table-wrap, .ui-linkbtn, .ui-check):focus-visible {
+  outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus);
+}
+@media (max-width: 760px) {
+  .ui-rowact { opacity: 1; }
+  .ui-seg { border-radius: var(--r-3); }
+}
